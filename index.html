@@ -1,84 +1,1288 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#030706"><meta name="description" content="MASFERDBITCOIN Visual Cyber Lab V7 — laboratorium interaktif untuk memahami mekanisme Bitcoin melalui simulasi visual."><title>MASFERDBITCOIN // VISUAL CYBER LAB V7</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020508">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="MasFerdBTC Simulasi — laboratorium interaktif mekanisme Bitcoin dengan kriptografi Web Crypto SHA-256 nyata, animasi UTXO, gossip P2P multi-hop, Proof-of-Work live, dan audit tamper.">
+<title>MasFerdBTC Simulasi</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='16,4 48,4 60,16 60,48 48,60 16,60 4,48 4,16' fill='%23020508' stroke='%2300ffaa' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='34' font-weight='800' fill='%23f7931a'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--bg:#030706;--panel:#08130f;--panel2:#0b1b14;--line:#1b3d2b;--green:#45ffa4;--green2:#19c978;--orange:#f7931a;--red:#ff5b70;--blue:#70c4ff;--yellow:#ffd166;--text:#e1f7e9;--muted:#83a391;--shadow:0 18px 55px #0009;--r:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#123322 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-3;opacity:.12;pointer-events:none}.gridbg{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#38ff9c08 1px,transparent 1px),linear-gradient(90deg,#38ff9c08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}.scan{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0002 4px)}.top{height:62px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(12px,2vw,28px);background:#030806ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.13em;font-size:12px}.mark{width:37px;height:37px;border:1px solid var(--orange);border-radius:11px;color:var(--orange);display:grid;place-items:center;font-size:23px;box-shadow:0 0 24px #f7931a30}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.2em}.topmeta{display:flex;align-items:center;gap:15px;color:var(--muted);font:10px ui-monospace,monospace}.local{color:var(--green)}.pulse{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 12px var(--green);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--green)}}.shell{max-width:1600px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px;padding:18px}.side{position:sticky;top:78px;height:calc(100vh - 94px);overflow:auto;background:#06100cdd;border:1px solid var(--line);border-radius:var(--r);padding:12px}.navlabel{padding:10px 9px 7px;color:#628b73;font:9px ui-monospace,monospace;letter-spacing:.2em}.nav{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:10px;border:1px solid transparent;border-radius:10px;background:transparent;color:#a4c1af;font-size:11px;margin:2px 0;transition:.18s}.nav i{width:21px;text-align:center;color:var(--orange);font-style:normal;font-size:15px}.nav:hover,.nav.active{background:linear-gradient(100deg,#123522,#0a1b12);border-color:#286344;color:var(--green);transform:translateX(2px)}.sidefoot{border-top:1px solid var(--line);margin-top:15px;padding:13px 8px;color:#668574;font:9px/1.8 ui-monospace,monospace}main{min-width:0}.hero{position:relative;overflow:hidden;padding:clamp(18px,3vw,32px);border:1px solid #286344;border-radius:20px;background:linear-gradient(115deg,#0c2117f2,#07110df2 68%);box-shadow:var(--shadow)}.hero:before{content:'₿';position:absolute;right:4%;top:-54px;font-size:clamp(130px,20vw,245px);font-weight:950;color:#f7931a0b;line-height:1}.eyebrow{color:var(--orange);font:800 9px ui-monospace,monospace;letter-spacing:.22em}.hero h1{position:relative;margin:9px 0 8px;font-size:clamp(27px,4vw,48px);line-height:1.02;letter-spacing:.025em}.hero h1 span{color:var(--green);text-shadow:0 0 25px #38ff9c33}.hero p{position:relative;max-width:850px;color:#a2bfae;margin:0;font-size:12px}.notice{position:relative;margin-top:16px;padding:10px 13px;border-left:3px solid var(--orange);background:#f7931a0c;color:#d4c2a7;font-size:10px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0}.metric,.panel{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(145deg,#0a1912,#06100c);padding:14px;box-shadow:0 8px 25px #0003}.metric label{display:block;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}.metric strong{display:block;color:var(--green);font-size:clamp(18px,2.4vw,26px);font-variant-numeric:tabular-nums;margin-top:4px}.metric small{color:#668574;font-size:9px}.pagehead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 12px}.pagehead h2{margin:0;font-size:21px;letter-spacing:.04em}.pagehead p{margin:3px 0 0;color:var(--muted);font-size:11px}.eyetag{color:var(--orange);font:9px ui-monospace,monospace;letter-spacing:.14em}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.panel h3{font-size:13px;margin:0 0 10px}.muted{color:var(--muted)}.tiny{font-size:10px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{border:1px solid #2b6746;border-radius:9px;background:#0c2418;color:var(--green);padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.04em;transition:.18s}.btn:hover{background:#143b27;border-color:var(--green);transform:translateY(-1px)}.btn.primary{background:var(--green);border-color:var(--green);color:#031109}.btn.orange{color:var(--orange);border-color:#79501d;background:#241909}.btn.danger{color:var(--red);border-color:#783543;background:#260e14}.btn.blue{color:var(--blue);border-color:#28516b;background:#0c1c28}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font:9px ui-monospace,monospace;letter-spacing:.1em;color:var(--muted)}.field input,.field select,.field textarea{width:100%;background:#020906;border:1px solid #254733;color:var(--text);border-radius:9px;padding:10px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #38ff9c18}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;min-width:570px;border-collapse:collapse;font-size:10px}th,td{text-align:left;padding:10px;border-bottom:1px solid #173323;vertical-align:top}th{position:sticky;top:0;background:#0b1a12;color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.1em}td{color:#d1e9d9}.pill{display:inline-block;padding:3px 7px;border-radius:99px;background:#123522;color:var(--green);font:9px ui-monospace,monospace}.pill.orange{background:#35230e;color:var(--orange)}.pill.red{background:#35131b;color:var(--red)}.pill.blue{background:#10283a;color:var(--blue)}.bar{height:8px;background:#14291e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));transition:width .25s}.terminal{min-height:90px;padding:12px;border:1px solid #1d5033;border-radius:10px;background:#020704;color:#a7edc0;font:10px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #294b37;border-radius:10px}.toast{position:fixed;z-index:90;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#102a1c;border:1px solid var(--green);color:var(--green);border-radius:10px;padding:10px 15px;box-shadow:var(--shadow);font-size:11px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.flow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:14px 5px}.node{min-width:90px;padding:12px 9px;text-align:center;border:1px solid #286344;border-radius:12px;background:#0b2015;position:relative}.node b{display:block;color:var(--green);font-size:11px}.node small{color:var(--muted);font-size:8px}.arrow{color:var(--orange);font-size:19px;animation:arrow 1.2s infinite}@keyframes arrow{50%{transform:translateX(4px);opacity:.4}}.visualstage{position:relative;overflow:hidden;min-height:210px;border:1px solid #1c4930;border-radius:12px;background:radial-gradient(ellipse at center,#0d2819,#030906 75%)}.visualstage canvas{display:block;width:100%;height:210px}.stagecaption{position:absolute;left:12px;bottom:10px;color:#83a391;font:9px ui-monospace,monospace;pointer-events:none}.steps{display:grid;gap:8px}.step{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#08150e}.step.done{border-color:#26784b}.stepnum{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;background:#163824;color:var(--green);font-weight:900;font-size:10px}.step p{margin:2px 0 0;color:var(--muted);font-size:10px}.hash{color:var(--blue);font-size:9px}.hide{display:none!important}.footer{text-align:center;padding:26px 10px;color:#587564;font:9px ui-monospace,monospace}.mobilehint{display:none}.blockviz{display:flex;gap:7px;align-items:center;overflow:auto;padding:10px 2px}.blockcard{flex:0 0 112px;border:1px solid #286344;border-radius:10px;padding:10px;background:#0a1c12;animation:pop .35s ease}.blockcard strong{color:var(--green);display:block}.blockcard small{color:var(--muted);font-size:8px}.blockcard.genesis{border-color:var(--orange)}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}.progressline{display:flex;justify-content:space-between;color:var(--muted);font:9px ui-monospace,monospace;margin:8px 0}.modal{position:fixed;inset:0;z-index:70;background:#000b;display:grid;place-items:center;padding:16px}.modalbox{width:min(540px,100%);max-height:85vh;overflow:auto;background:#07130d;border:1px solid #286344;border-radius:16px;padding:20px;box-shadow:var(--shadow)}.modalbox h3{margin-top:0}.split{display:flex;justify-content:space-between;gap:12px;align-items:center}.kbd{padding:2px 5px;border:1px solid #42634f;border-radius:4px;color:var(--green);font:9px ui-monospace,monospace}
-@media(max-width:960px){.shell{grid-template-columns:1fr;padding:12px}.side{position:fixed;z-index:40;top:auto;bottom:0;left:0;right:0;height:auto;max-height:76px;display:flex;gap:3px;overflow-x:auto;border-radius:14px 14px 0 0;padding:6px;background:#040b08f5;backdrop-filter:blur(15px)}.navlabel,.sidefoot{display:none}.nav{flex:0 0 69px;flex-direction:column;justify-content:center;gap:2px;text-align:center;padding:5px 3px;margin:0;font-size:8px}.nav i{font-size:15px}.shell{padding-bottom:91px}.top{height:56px}.topmeta #clock{display:none}}@media(max-width:650px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:1fr}.hero{padding:18px}.hero h1{font-size:29px}.hero:before{right:-5%;top:-18px;font-size:125px}.pagehead{align-items:start;flex-direction:column}.metric{padding:11px}.brand{font-size:10px}.brand small{font-size:7px}.topmeta{font-size:9px}.node{min-width:76px;padding:9px 6px}.arrow{font-size:15px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style></head>
-<body><canvas class="matrix" id="matrix"></canvas><div class="gridbg"></div><div class="scan"></div>
-<header class="top"><div class="brand"><div class="mark">₿</div><div>MASFERDBITCOIN<small>VISUAL CYBER LAB // FINAL EDITION 7.0</small></div></div><div class="topmeta"><span class="local"><i class="pulse"></i>LOCAL SANDBOX</span><span id="clock">--:--:--</span><span id="saveState">● SAVED</span></div></header>
-<div class="shell"><aside class="side" id="side"><div class="navlabel">LABORATORY / 12 MODULES</div><button class="nav active" data-page="dashboard"><i>⌂</i>Dashboard</button><button class="nav" data-page="guide"><i>☷</i>Panduan</button><button class="nav" data-page="wallet"><i>◈</i>Wallet</button><button class="nav" data-page="utxo"><i>▦</i>UTXO Lab</button><button class="nav" data-page="builder"><i>⇄</i>TX Builder</button><button class="nav" data-page="mempool"><i>◉</i>Mempool</button><button class="nav" data-page="mining"><i>⚒</i>Mining</button><button class="nav" data-page="chain"><i>▤</i>Blockchain</button><button class="nav" data-page="analyzer"><i>⌕</i>TX Analyzer</button><button class="nav" data-page="security"><i>⛨</i>Security</button><button class="nav" data-page="network"><i>⌘</i>Network</button><button class="nav" data-page="history"><i>≋</i>History</button><div class="sidefoot">V7.0 / FINAL GENERATION<br>EDUCATIONAL SIMULATION<br>DON'T TRUST. VERIFY.</div></aside>
-<main><section class="hero"><div class="eyebrow">BITCOIN MECHANICS // IMMERSIVE LEARNING ENVIRONMENT</div><h1>VISUAL CYBER LAB <span>V7.0</span></h1><p>Laboratorium interaktif untuk membedah perjalanan nilai Bitcoin: dari UTXO, konstruksi transaksi, propagasi mempool, proof-of-work, hingga validasi blok dan integritas rantai.</p><div class="notice">Seluruh proses di laboratorium ini adalah simulasi lokal untuk edukasi. Tidak terhubung ke jaringan Bitcoin sungguhan dan tidak mengirim BTC.</div></section>
-<div class="metrics"><div class="metric"><label>Total simulated BTC</label><strong id="mBalance">0.00000000</strong><small>Unspent + reserved</small></div><div class="metric"><label>Available UTXO</label><strong id="mUtxo">0</strong><small id="mUtxoSub">Ready to spend</small></div><div class="metric"><label>Mempool queue</label><strong id="mPool">0</strong><small>Pending transactions</small></div><div class="metric"><label>Chain height</label><strong id="mHeight">0</strong><small id="mBlockSub">Simulated blocks</small></div></div>
-<div id="view"></div><div class="footer">MASFERDBITCOIN // VISUAL CYBER LAB V7.0 · LOCAL EDUCATIONAL SANDBOX · DON'T TRUST. VERIFY.</div></main></div><div class="toast" id="toast"></div><div id="modalRoot"></div>
+:root{
+  color-scheme:dark;
+  --bg:#020508;
+  --panel:rgba(3,9,13,.72);
+  --panel-strong:rgba(3,8,12,.88);
+  --panel-card:rgba(5,14,19,.68);
+  --panel-hover:rgba(6,19,25,.84);
+
+  --g:#00ffaa;
+  --g-rgb:0,255,170;
+  --g-head:#e6fff6;
+  --o:#f7931a;
+  --c:#38f6ff;
+  --red:#ff6b7a;
+  --yellow:#ffd166;
+
+  --green:var(--g);
+  --orange:var(--o);
+  --blue:var(--c);
+
+  --text:#f3fbff;
+  --muted:#9fb8be;
+  --muted-dim:#6b8a92;
+  --line:rgba(var(--g-rgb),.24);
+  --line-bright:rgba(var(--g-rgb),.60);
+  --line-o:rgba(247,147,26,.46);
+
+  --cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  --cut-sm:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  --shadow:0 14px 36px rgba(0,0,0,.62),inset 0 1px 0 rgba(var(--g-rgb),.08);
+  --glow-g:0 0 18px rgba(var(--g-rgb),.24);
+  --glow-o:0 0 18px rgba(247,147,26,.24);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;min-height:100svh;overflow-x:clip;
+  background:var(--bg);color:var(--text);
+  font:14px/1.55 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer}
+a{color:var(--g);text-decoration:none}
+::selection{background:rgba(var(--g-rgb),.9);color:#02100a}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--g),var(--o));border-radius:1px}
+
+/* ==================== MATRIX RAIN & HOLOGRAM ATMOSPHERE ==================== */
+#matrix{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;opacity:1;transition:opacity .28s ease;
+}
+.holo-atmos{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 76% 58% at 50% 42%,transparent 18%,rgba(2,5,8,.72) 100%),
+    linear-gradient(180deg,rgba(var(--g-rgb),.045) 0%,transparent 24%,transparent 76%,rgba(247,147,26,.045) 100%);
+}
+.scan{
+  position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.075;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(var(--g-rgb),.32) 3px,transparent 4px);
+  transition:opacity .28s ease;
+}
+.beam{
+  position:fixed;left:0;right:0;top:-20vh;height:18vh;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(var(--g-rgb),.06),transparent);
+  animation:beamSweep 9s linear infinite;will-change:transform;
+}
+@keyframes beamSweep{from{transform:translateY(-20vh)}to{transform:translateY(140vh)}}
+body.fx-off #matrix,body.fx-off .scan,body.fx-off .beam{opacity:0;animation-play-state:paused}
+
+/* ==================== TOP HUD BAR (NO HEAVY BLUR) ==================== */
+.top{
+  position:sticky;top:0;z-index:40;min-height:62px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px clamp(12px,2vw,26px);
+  background:rgba(2,6,10,.9);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 26px rgba(0,0,0,.65),0 1px 0 rgba(var(--g-rgb),.16);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:900;letter-spacing:.08em;font-size:13px;min-width:0}
+.mark{
+  width:36px;height:36px;clip-path:var(--cut-sm);
+  border:1px solid var(--g);
+  background:linear-gradient(135deg,rgba(var(--g-rgb),.16),rgba(247,147,26,.16));
+  color:var(--o);display:grid;place-items:center;font-size:21px;font-weight:900;
+  box-shadow:var(--glow-g);flex-shrink:0;
+}
+.brand small{display:block;color:var(--g);font-size:8.5px;letter-spacing:.18em;opacity:.85}
+.topmeta{display:flex;align-items:center;gap:8px;color:var(--muted);font:10px var(--mono);flex-wrap:wrap;justify-content:flex-end}
+.local{color:var(--g);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pulse{display:inline-block;width:7px;height:7px;background:var(--g);border-radius:50%;box-shadow:0 0 10px var(--g);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--g)}}
+
+.holo-ctrl{
+  padding:5px 9px;clip-path:var(--cut-sm);
+  border:1px solid var(--line);background:rgba(5,14,19,.86);
+  color:var(--text);font:800 9.5px var(--mono);letter-spacing:.05em;
+}
+.holo-ctrl.on{color:var(--g);border-color:var(--g);background:rgba(var(--g-rgb),.12)}
+
+/* ==================== SHELL & SIDEBAR ==================== */
+.shell{
+  position:relative;z-index:3;
+  max-width:1540px;margin:auto;
+  display:grid;grid-template-columns:238px minmax(0,1fr);gap:18px;padding:16px;
+}
+.side{
+  position:sticky;top:78px;height:calc(100vh - 94px);overflow:auto;
+  background:var(--panel-strong);border:1px solid var(--line);
+  clip-path:var(--cut);padding:12px;box-shadow:var(--shadow);
+}
+.navlabel{padding:9px 9px 6px;color:var(--g);font:800 9px var(--mono);letter-spacing:.18em;opacity:.8}
+.nav{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  padding:9px 10px;border:1px solid transparent;clip-path:var(--cut-sm);
+  background:transparent;color:var(--muted);font:700 11.5px var(--mono);
+  margin:2px 0;transition:color .14s,border-color .14s,background .14s;
+}
+.nav i{width:20px;text-align:center;color:var(--o);font-style:normal;font-size:15px}
+.nav.active{
+  background:linear-gradient(135deg,rgba(var(--g-rgb),.18),rgba(56,246,255,.10));
+  border-color:var(--g);color:var(--g);box-shadow:var(--glow-g);
+}
+.sidefoot{border-top:1px dashed var(--line);margin-top:14px;padding:12px 8px;color:var(--muted-dim);font:9px/1.8 var(--mono)}
+.eco-links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.eco-links a{
+  display:block;text-align:center;padding:5px 4px;clip-path:var(--cut-sm);
+  border:1px solid var(--line);background:rgba(5,14,19,.55);
+  color:var(--muted);font:700 9px var(--mono);letter-spacing:.04em;
+}
+
+@media(hover:hover) and (pointer:fine){
+  .nav:hover{border-color:var(--line-bright);color:var(--g);background:rgba(var(--g-rgb),.08)}
+  .eco-links a:hover{border-color:var(--g);color:var(--g);background:rgba(var(--g-rgb),.10)}
+  .btn:hover{border-color:var(--g);color:var(--g);background:rgba(var(--g-rgb),.16);box-shadow:var(--glow-g)}
+  .btn.primary:hover{filter:brightness(1.08);color:#02100a}
+  .btn.orange:hover{border-color:var(--o);background:rgba(247,147,26,.22);color:#fff}
+  .btn.danger:hover{border-color:var(--red);background:rgba(255,107,122,.22);color:#fff}
+  .holo-ctrl:hover{border-color:var(--g);color:var(--g)}
+  .panel:hover{border-color:var(--line-bright)}
+}
+@media(hover:none){
+  .nav:active,.eco-links a:active,.btn:active{border-color:var(--g);background:rgba(var(--g-rgb),.18);color:var(--g)}
+}
+
+/* ==================== HERO, METRICS & PANELS ==================== */
+main{min-width:0}
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(18px,3vw,30px);
+  border:1px solid var(--line);clip-path:var(--cut);
+  background:var(--panel-strong);box-shadow:var(--shadow);
+}
+.hero::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-top:2px solid var(--g);border-left:2px solid var(--g);pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:0;right:0;width:24px;height:24px;border-bottom:2px solid var(--o);border-right:2px solid var(--o);pointer-events:none}
+.hero-bg-glyph{position:absolute;right:4%;top:-46px;font-size:clamp(120px,18vw,220px);font-weight:950;color:rgba(247,147,26,.06);line-height:1;pointer-events:none}
+.eyebrow{color:var(--o);font:800 9.5px var(--mono);letter-spacing:.2em}
+.hero h1{position:relative;margin:8px 0 8px;font-size:clamp(26px,4vw,46px);line-height:1.05;letter-spacing:.01em}
+.hero h1 span{color:var(--g);text-shadow:0 0 28px rgba(var(--g-rgb),.32)}
+.hero p{position:relative;max-width:780px;color:var(--muted);margin:0;font-size:12.5px}
+.notice{
+  position:relative;margin-top:14px;padding:9px 13px;clip-path:var(--cut-sm);
+  border-left:3px solid var(--o);background:rgba(247,147,26,.08);color:#e6cfaf;font-size:10.5px;
+}
+
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:13px 0}
+.metric,.panel{
+  position:relative;min-width:0;
+  border:1px solid var(--line);clip-path:var(--cut-sm);
+  background:var(--panel);padding:14px 16px;box-shadow:var(--shadow);
+  transition:border-color .16s ease;
+}
+.panel{clip-path:var(--cut);padding:18px}
+.metric::before,.panel::before{content:"";position:absolute;top:0;left:0;width:13px;height:13px;border-top:2px solid var(--g);border-left:2px solid var(--g);pointer-events:none}
+.metric::after,.panel::after{content:"";position:absolute;bottom:0;right:0;width:13px;height:13px;border-bottom:2px solid var(--o);border-right:2px solid var(--o);pointer-events:none}
+
+.metric label{display:block;color:var(--muted-dim);font:800 9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.metric strong{display:block;color:var(--g);font-family:var(--mono);font-size:clamp(18px,2.4vw,25px);font-variant-numeric:tabular-nums;margin-top:4px}
+.metric small{color:var(--muted-dim);font-size:9.5px}
+
+.pagehead{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:20px 0 12px}
+.pagehead h2{margin:0;font-size:21px;letter-spacing:.03em}
+.pagehead p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+.eyetag{color:var(--o);font:800 9px var(--mono);letter-spacing:.16em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.panel h3{font-size:13px;font-family:var(--mono);letter-spacing:.06em;margin:0 0 10px;color:var(--text)}
+.panel h3::before{content:"◈ ";color:var(--g)}
+.muted{color:var(--muted)}
+.tiny{font-size:10.5px}
+.mono{font-family:var(--mono);overflow-wrap:anywhere}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  border:1px solid var(--line-bright);clip-path:var(--cut-sm);
+  background:rgba(var(--g-rgb),.10);color:var(--g);
+  padding:9px 13px;font:800 10px var(--mono);letter-spacing:.06em;
+  transition:all .15s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn.primary{
+  background:linear-gradient(135deg,var(--g),var(--c));
+  border-color:var(--g);color:#02100a;box-shadow:var(--glow-g);
+}
+.btn.orange{color:var(--o);border-color:var(--o);background:rgba(247,147,26,.12)}
+.btn.danger{color:var(--red);border-color:var(--red);background:rgba(255,107,122,.12)}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+
+.field{display:flex;flex-direction:column;gap:5px;margin:9px 0}
+.field label{font:800 9px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.field input,.field select,.field textarea{
+  width:100%;background:rgba(2,6,10,.86);border:1px solid var(--line);
+  color:var(--text);clip-path:var(--cut-sm);padding:10px;outline:none;font-family:var(--mono);font-size:12px;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--g);box-shadow:0 0 0 2px rgba(var(--g-rgb),.2)}
+
+.tablewrap{overflow:auto;border:1px solid var(--line);clip-path:var(--cut-sm);background:rgba(2,6,10,.55)}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:10.5px;font-family:var(--mono)}
+th,td{text-align:left;padding:10px;border-bottom:1px solid rgba(var(--g-rgb),.12);vertical-align:top}
+th{position:sticky;top:0;background:rgba(4,12,18,.95);color:var(--g);font:800 9px var(--mono);letter-spacing:.1em}
+td{color:var(--text)}
+
+.pill{display:inline-block;padding:3px 8px;clip-path:var(--cut-sm);background:rgba(var(--g-rgb),.14);color:var(--g);font:800 9px var(--mono)}
+.pill.orange{background:rgba(247,147,26,.16);color:var(--o)}
+.pill.red{background:rgba(255,107,122,.16);color:var(--red)}
+.pill.blue{background:rgba(56,246,255,.14);color:var(--c)}
+
+.bar{height:8px;background:rgba(var(--g-rgb),.12);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--o));transition:width .2s}
+.bar-split{display:flex;height:14px;overflow:hidden;border:1px solid var(--line);background:rgba(2,6,10,.7);margin-top:8px}
+.bar-split i{display:block;height:100%;transition:width .3s ease}
+
+.terminal{
+  min-height:94px;padding:12px;clip-path:var(--cut-sm);
+  border:1px solid var(--line);background:rgba(2,6,10,.9);
+  color:#c8f7e4;font:10.5px/1.68 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.stream{max-height:170px;overflow:auto}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);font-size:11.5px}
+
+.toast{
+  position:fixed;z-index:90;bottom:22px;left:50%;transform:translate(-50%,20px);
+  opacity:0;pointer-events:none;background:rgba(3,10,14,.96);
+  border:1px solid var(--g);color:var(--g);clip-path:var(--cut-sm);
+  padding:10px 18px;box-shadow:var(--shadow),var(--glow-g);font:800 11px var(--mono);transition:.2s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.flow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:12px 4px}
+.node{
+  min-width:92px;padding:12px 10px;text-align:center;
+  border:1px solid var(--line-bright);clip-path:var(--cut-sm);background:rgba(5,14,19,.8);
+}
+.node b{display:block;color:var(--g);font-size:11px;font-family:var(--mono)}
+.node small{color:var(--muted);font-size:8.5px}
+.arrow{color:var(--o);font-size:18px;animation:arrow 1.2s infinite}
+@keyframes arrow{50%{transform:translateX(4px);opacity:.4}}
+
+.visualstage{
+  position:relative;overflow:hidden;min-height:228px;
+  border:1px solid var(--line);clip-path:var(--cut-sm);
+  background:radial-gradient(ellipse at center,rgba(var(--g-rgb),.08),rgba(2,5,8,.92) 78%);
+}
+.visualstage canvas{display:block;width:100%;height:228px}
+.stagecaption{position:absolute;left:12px;bottom:9px;color:var(--muted-dim);font:800 8.5px var(--mono);letter-spacing:.1em;pointer-events:none}
+
+.steps{display:grid;gap:8px}
+.step{display:flex;gap:10px;padding:10px;border:1px solid var(--line);clip-path:var(--cut-sm);background:rgba(5,14,19,.65);align-items:center}
+.step.done{border-color:var(--g)}
+.stepnum{width:26px;height:26px;flex:0 0 26px;clip-path:var(--cut-sm);display:grid;place-items:center;background:rgba(var(--g-rgb),.16);color:var(--g);font:900 10px var(--mono)}
+.step p{margin:2px 0 0;color:var(--muted);font-size:10px}
+.hash{color:var(--c);font-size:9.5px}
+.blockviz{display:flex;gap:7px;align-items:center;overflow:auto;padding:10px 2px}
+.blockcard{flex:0 0 120px;border:1px solid var(--line-bright);clip-path:var(--cut-sm);padding:10px;background:rgba(5,14,19,.8);animation:pop .32s ease}
+.blockcard strong{color:var(--g);display:block;font-family:var(--mono);font-size:11px}
+.blockcard small{color:var(--muted);font-size:8.5px;display:block}
+.blockcard.genesis{border-color:var(--o)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.merkle-tree{display:grid;gap:8px;margin-top:10px}
+.merkle-lvl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mnode{padding:5px 8px;border:1px solid var(--line);clip-path:var(--cut-sm);background:rgba(2,6,10,.88);font:700 9px var(--mono);color:var(--c)}
+.mnode.root{border-color:var(--o);color:var(--o)}
+
+.progressline{display:flex;justify-content:space-between;color:var(--muted);font:800 9.5px var(--mono);margin:9px 0 6px}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(2,5,8,.84);display:grid;place-items:center;padding:16px}
+.modalbox{width:min(540px,100%);max-height:86vh;overflow:auto;background:rgba(3,9,13,.97);border:1px solid var(--g);clip-path:var(--cut);padding:20px;box-shadow:var(--shadow),var(--glow-g)}
+.modalbox h3{margin-top:0;font-family:var(--mono)}
+.split{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.footer{text-align:center;padding:24px 10px;color:var(--muted-dim);font:9.5px var(--mono);border-top:1px dashed var(--line);margin-top:20px}
+.footer a{color:var(--muted);margin:0 8px;border-bottom:1px dotted var(--line)}
+
+@media(max-width:960px){
+  .shell{grid-template-columns:1fr;padding:12px;padding-bottom:92px}
+  .side{
+    position:fixed;z-index:45;top:auto;bottom:0;left:0;right:0;height:auto;max-height:76px;
+    display:flex;gap:3px;overflow-x:auto;clip-path:none;border-radius:0;
+    border-top:1px solid var(--line-bright);padding:6px;background:rgba(2,6,10,.96);
+  }
+  .navlabel,.sidefoot{display:none}
+  .nav{flex:0 0 68px;flex-direction:column;justify-content:center;gap:2px;text-align:center;padding:5px 3px;margin:0;font-size:8px}
+  .nav i{font-size:15px}
+  .top{height:auto;min-height:56px}
+  .topmeta #clock{display:none}
+  .toast{bottom:86px}
+}
+@media(max-width:650px){
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2,.g3{grid-template-columns:1fr}
+  .hero{padding:17px}
+  .hero h1{font-size:27px}
+  .brand{font-size:11px}
+  .brand small{font-size:7.5px}
+  .pagehead{align-items:start;flex-direction:column}
+  .metric{padding:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .beam{display:none}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="holo-atmos" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="beam" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">₿</div>
+    <div>MasFerdBTC<small>SIMULASI // INTERACTIVE BITCOIN LAB</small></div>
+  </div>
+  <div class="topmeta">
+    <span class="local"><i class="pulse"></i>LOCAL SANDBOX</span>
+    <span id="clock">--:--:--</span>
+    <span id="saveState">● SAVED</span>
+    <select id="holoThemeSel" class="holo-ctrl" aria-label="Tema Hologram Ekosistem" title="Sinkronisasi 8 Tema MasFerdBTC">
+      <option value="matrix">Matrix</option>
+      <option value="orange">Orange</option>
+      <option value="cyan">Cyan</option>
+      <option value="blue">Blue</option>
+      <option value="purple">Purple</option>
+      <option value="red">Red</option>
+      <option value="green">Sage</option>
+      <option value="white">White</option>
+    </select>
+    <button id="fxToggle" type="button" class="holo-ctrl on" aria-pressed="true" title="Toggle Matrix Hologram FX">FX</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="navlabel">SIMULASI / 12 MODUL</div>
+    <button class="nav active" data-page="dashboard"><i>⌂</i>Dashboard</button>
+    <button class="nav" data-page="guide"><i>☷</i>Panduan</button>
+    <button class="nav" data-page="wallet"><i>◈</i>Wallet</button>
+    <button class="nav" data-page="utxo"><i>▦</i>UTXO Lab</button>
+    <button class="nav" data-page="builder"><i>⇄</i>TX Builder</button>
+    <button class="nav" data-page="mempool"><i>◉</i>Mempool</button>
+    <button class="nav" data-page="mining"><i>⚒</i>Mining</button>
+    <button class="nav" data-page="chain"><i>▤</i>Blockchain</button>
+    <button class="nav" data-page="analyzer"><i>⌕</i>TX Analyzer</button>
+    <button class="nav" data-page="security"><i>⛨</i>Security</button>
+    <button class="nav" data-page="network"><i>⌘</i>Network</button>
+    <button class="nav" data-page="history"><i>≋</i>History</button>
+    <div class="sidefoot">
+      SIMULASI / LIVE CRYPTO ENGINE<br>
+      WEB CRYPTO SHA-256 REAL<br>
+      DON'T TRUST. VERIFY.
+      <div class="eco-links">
+        <a href="https://masferdbtc.github.io/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Portal</a>
+        <a href="https://masferdbtc.github.io/bitcoin/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ HUB</a>
+        <a href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Terminal</a>
+        <a href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">↗ Blog</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg-glyph" aria-hidden="true">₿</div>
+      <div class="eyebrow">BITCOIN MECHANICS // LIVE CRYPTOGRAPHY SANDBOX</div>
+      <h1>MasFerdBTC <span>Simulasi</span></h1>
+      <p>Uji langsung bagaimana Bitcoin bekerja di browsermu: derivasi fingerprint SHA-256, seleksi UTXO &amp; change, gossip P2P multi-hop, pencarian nonce Proof-of-Work real-time, pohon Merkle, hingga uji manipulasi 1-bit untuk membuktikan kekekalan rantai blok.</p>
+      <div class="notice">Seluruh transaksi berjalan lokal di sandbox browser menggunakan Web Crypto SHA-256 asli. Tidak terhubung ke jaringan Bitcoin mainnet dan tidak mengirim BTC sungguhan.</div>
+    </section>
+
+    <div class="metrics">
+      <div class="metric"><label>Total simulated BTC</label><strong id="mBalance">0.00000000</strong><small>Unspent + reserved</small></div>
+      <div class="metric"><label>Available UTXO</label><strong id="mUtxo">0</strong><small id="mUtxoSub">Ready to spend</small></div>
+      <div class="metric"><label>Mempool queue</label><strong id="mPool">0</strong><small>Pending transactions</small></div>
+      <div class="metric"><label>Chain height</label><strong id="mHeight">—</strong><small id="mBlockSub">Simulated blocks</small></div>
+    </div>
+
+    <div id="view"></div>
+
+    <div class="footer">
+      MasFerdBTC Simulasi · Local Educational Sandbox · Don't Trust. Verify.<br>
+      <a href="https://masferdbtc.github.io/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Portal</a>
+      <a href="https://masferdbtc.github.io/bitcoin/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">HUB</a>
+      <a href="https://masferdbtc.github.io/terminal/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Terminal</a>
+      <a href="https://masferdbitcoin.blogspot.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Blog</a>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
 <script>
 (()=>{'use strict';
-const KEY='masferdbtc_visual_cyber_lab_v7',PREV=['masferdbtc_visual_cyber_lab_v6','masferdbtc_visual_cyber_lab_v5','masferdbtc_visual_cyber_lab_v4'];const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=n=>(Number(n)||0).toFixed(8),short=s=>String(s||'').slice(0,18)+'…',uid=(p,n)=>p+'-'+String(n).padStart(6,'0');let page='dashboard',mining=false,networkTimer=null,animationFrame=null,toastTimer=null;
+const KEY='masferdbtc_visual_cyber_lab_v7',PREV=['masferdbtc_visual_cyber_lab_v6','masferdbtc_visual_cyber_lab_v5','masferdbtc_visual_cyber_lab_v4'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Number(n)||0).toFixed(8),short=(s,l=14,t=8)=>{s=String(s||'');return s.length<=l+t+1?s:s.slice(0,l)+'…'+s.slice(-t)},uid=(p,n)=>p+'-'+String(n).padStart(6,'0');
+let page='dashboard',mining=false,toastTimer=null,txAnimRaf=null,netAnimRaf=null,mineWave=0;
+let lastTxPlan=null,liveTxDigest='',lastHashSample='0'.repeat(64),bestHash='f'.repeat(64),bestZeros=0;
+
+/* ==================== 8-THEME ECOSYSTEM SYNC (mfb_theme_v7) ==================== */
+const HOLO_THEMES={
+  matrix:{main:'#00ffaa',rgb:'0,255,170',head:'#e8fff7',o:'#f7931a',c:'#38f6ff'},
+  orange:{main:'#f7931a',rgb:'247,147,26',head:'#fff3df',o:'#ffbd66',c:'#00ffaa'},
+  cyan:  {main:'#38f6ff',rgb:'56,246,255',head:'#ebfeff',o:'#f7931a',c:'#00ffaa'},
+  blue:  {main:'#3b82f6',rgb:'59,130,246',head:'#edf4ff',o:'#ffb84d',c:'#38f6ff'},
+  purple:{main:'#c06bff',rgb:'192,107,255',head:'#f7eeff',o:'#ffb45e',c:'#38f6ff'},
+  red:   {main:'#ff4757',rgb:'255,71,87',head:'#ffedf0',o:'#ffb16b',c:'#ff9aa2'},
+  green: {main:'#a5b9ad',rgb:'165,185,173',head:'#f1f6f3',o:'#e0a96d',c:'#8be0d1'},
+  white: {main:'#f3fbff',rgb:'243,251,255',head:'#ffffff',o:'#f7931a',c:'#9eeeff'}
+};
+let activeHolo='matrix';
+function holo(){return HOLO_THEMES[activeHolo]||HOLO_THEMES.matrix}
+function applyHoloTheme(k,persist=true){
+  if(!Object.prototype.hasOwnProperty.call(HOLO_THEMES,k))return;
+  activeHolo=k;
+  const sel=$('#holoThemeSel');if(sel&&sel.value!==k)sel.value=k;
+  const t=HOLO_THEMES[k],r=document.documentElement.style;
+  r.setProperty('--g',t.main);r.setProperty('--g-rgb',t.rgb);r.setProperty('--g-head',t.head);
+  r.setProperty('--o',t.o);r.setProperty('--c',t.c);
+  if(persist)try{localStorage.setItem('mfb_theme_v7',k)}catch{}
+  if($('#mineCanvas'))drawMining($('#mineCanvas'),0,'0'.repeat(Number(state?.settings?.difficulty||2)),lastHashSample,0);
+  if($('#poolCanvas'))drawNetwork($('#poolCanvas'));
+  if($('#networkCanvas'))drawNetwork($('#networkCanvas'));
+}
+try{const sv=localStorage.getItem('mfb_theme_v7')||localStorage.getItem('mfb_theme_v6')||localStorage.getItem('mfb_theme_v5');if(sv&&HOLO_THEMES[sv])activeHolo=sv}catch{}
+applyHoloTheme(activeHolo,false);
+if($('#holoThemeSel'))$('#holoThemeSel').addEventListener('change',e=>applyHoloTheme(e.target.value,true));
+window.addEventListener('storage',e=>{if(e.key==='mfb_theme_v7'&&e.newValue&&HOLO_THEMES[e.newValue])applyHoloTheme(e.newValue,false)});
+
+/* ==================== STATE MANAGEMENT (PRESERVES V4-V7 KEYS) ==================== */
 const fresh=()=>({version:7,wallets:[],utxos:[],transactions:[],mempool:[],blocks:[],history:[],guideDone:[],mode:'learn',counters:{wallet:0,utxo:0,tx:0,block:0},settings:{difficulty:2,capacity:10,feeRate:2},createdAt:new Date().toISOString()});
 function validState(x){return x&&typeof x==='object'&&['wallets','utxos','transactions','mempool','blocks','history','guideDone'].every(k=>Array.isArray(x[k]))&&x.counters&&typeof x.counters==='object'}
-function load(){for(const key of [KEY,...PREV]){try{const raw=localStorage.getItem(key);if(!raw)continue;const x=JSON.parse(raw);if(!validState(x))continue;const f=fresh();return {...f,...x,version:7,counters:{...f.counters,...x.counters},settings:{...f.settings,...x.settings},wallets:x.wallets.filter(w=>w&&w.id),utxos:x.utxos.filter(u=>u&&u.id),transactions:x.transactions.filter(t=>t&&t.id),mempool:x.mempool.filter(t=>t&&t.id),blocks:x.blocks.filter(b=>b&&Number.isInteger(Number(b.height))),history:x.history.slice(0,500)} }catch(e){console.warn('Migration skipped',key,e)}}return fresh()}
-let state=load();function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('#saveState').textContent='● SAVED';$('#saveState').style.color='var(--green)';return true}catch(e){$('#saveState').textContent='● SAVE ERROR';$('#saveState').style.color='var(--red)';toast('Penyimpanan gagal: kapasitas browser mungkin penuh');return false}}
-function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}function log(type,detail){state.history.unshift({id:'EVT-'+Date.now()+'-'+Math.random().toString(16).slice(2,7),time:new Date().toISOString(),type,detail:String(detail)});state.history=state.history.slice(0,500);save()}
-function balance(owner,status=['unspent','reserved']){return state.utxos.filter(u=>u.owner===owner&&status.includes(u.status)).reduce((a,u)=>a+Number(u.value||0),0)}function totalBalance(){return state.utxos.filter(u=>['unspent','reserved'].includes(u.status)).reduce((a,u)=>a+Number(u.value||0),0)}function availCount(){return state.utxos.filter(u=>u.status==='unspent').length}function wallet(id){return state.wallets.find(w=>w.id===id)}function renderMetrics(){$('#mBalance').textContent=fmt(totalBalance());$('#mUtxo').textContent=availCount();$('#mUtxoSub').textContent=state.utxos.filter(u=>u.status==='reserved').length+' reserved · '+state.utxos.filter(u=>u.status==='spent').length+' spent';$('#mPool').textContent=state.mempool.length;$('#mHeight').textContent=state.blocks.length?state.blocks.at(-1).height:'—';$('#mBlockSub').textContent=state.blocks.length+' simulated blocks'}
-function pageHead(title,desc,tag='SYSTEM MODULE'){return `<div class="pagehead"><div><div class="eyetag">${tag}</div><h2>${title}</h2><p>${desc}</p></div></div>`}function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||''}</tbody></table></div>`}function empty(msg){return `<div class="empty">${msg}</div>`}function badge(s){let c=s==='spent'||s==='confirmed'?'blue':s==='reserved'||s==='pending'?'orange':s==='invalid'?'red':'';return `<span class="pill ${c}">${esc(s)}</span>`}function openPage(p){page=p;$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();if(innerWidth<960)window.scrollTo({top:0,behavior:'smooth'})}
-const pages={dashboard:dashboard,guide:guide,wallet:walletPage,utxo:utxoPage,builder:builderPage,mempool:mempoolPage,mining:miningPage,chain:chainPage,analyzer:analyzerPage,security:securityPage,network:networkPage,history:historyPage};function render(){renderMetrics();$('#view').innerHTML=(pages[page]||dashboard)();bindPage()}
-function dashboard(){let recent=state.history.slice(0,6).map(x=>`<tr><td>${new Date(x.time).toLocaleTimeString('id-ID')}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td></tr>`).join('');return `${pageHead('Command Dashboard','Ringkasan sistem, alur nilai, dan aktivitas laboratorium.','CORE / OVERVIEW')}<div class="g2"><section class="panel"><h3>LIVE SYSTEM FLOW</h3><div class="flow"><div class="node"><b>WALLET</b><small>sign & select</small></div><span class="arrow">›</span><div class="node"><b>UTXO</b><small>input selection</small></div><span class="arrow">›</span><div class="node"><b>MEMPOOL</b><small>pending TX</small></div><span class="arrow">›</span><div class="node"><b>BLOCK</b><small>proof-of-work</small></div></div><p class="tiny muted">Gunakan modul untuk menjalankan setiap tahap. Animasi alur adalah representasi proses, bukan koneksi jaringan nyata.</p><div class="btns"><button class="btn primary" data-go="wallet">CREATE WALLET</button><button class="btn" data-go="builder">BUILD TRANSACTION</button><button class="btn orange" data-go="mining">OPEN MINING</button></div></section><section class="panel"><h3>IMMERSIVE BLOCKCHAIN VIEW</h3><div class="blockviz">${state.blocks.length?state.blocks.slice(-5).map((b,i)=>`<div class="blockcard"><strong>BLOCK #${b.height}</strong><small>${esc(short(b.hash))}</small><small>${(b.txids||[]).length} transactions</small></div>${i<Math.min(4,state.blocks.length-1)?'<span class="arrow">→</span>':''}`).join(''):empty('Belum ada blok. Jalankan transaksi lalu mulai mining.')}</div><div class="progressline"><span>CHAIN INTEGRITY</span><span>${state.blocks.length} BLOCKS</span></div><div class="bar"><i style="width:${state.blocks.length?100:0}%"></i></div></section></div><div class="g3" style="margin-top:12px"><section class="panel"><h3>WALLET COUNT</h3><strong style="font-size:25px;color:var(--green)">${state.wallets.length}</strong><p class="tiny muted">Identitas wallet simulasi</p></section><section class="panel"><h3>TRANSACTION COUNT</h3><strong style="font-size:25px;color:var(--orange)">${state.transactions.length}</strong><p class="tiny muted">Pending + confirmed</p></section><section class="panel"><h3>UTXO SUPPLY</h3><strong style="font-size:25px;color:var(--blue)">${state.utxos.filter(u=>u.status!=='spent').length}</strong><p class="tiny muted">Output yang belum dibelanjakan</p></section></div><section class="panel" style="margin-top:12px"><div class="split"><h3>RECENT ACTIVITY</h3><button class="btn" data-go="history">VIEW HISTORY</button></div>${recent?table(['TIME','EVENT','DETAIL'],recent):empty('Belum ada aktivitas. Buat wallet untuk memulai.')}</section>`}
-const guideItems=[['Siapkan wallet','Buat identitas wallet simulasi dan alokasikan saldo virtual.','wallet'],['Kenali UTXO','Lihat output yang tersedia, reserved, dan spent.','utxo'],['Bangun transaksi','Pilih penerima, nominal, dan fee rate.','builder'],['Amati mempool','Pahami antrean transaksi sebelum masuk blok.','mempool'],['Jalankan mining','Cari nonce yang memenuhi target proof-of-work sederhana.','mining'],['Periksa blockchain','Buka blok, hash, previous hash, dan Merkle root.','chain'],['Audit keamanan','Verifikasi konsistensi state dan rantai.','security']];function guide(){let done=state.guideDone||[];return `${pageHead('Learning Protocol','Urutan belajar yang disarankan dari wallet sampai audit.','GUIDED MODE')}<section class="panel"><div class="split"><div><h3>PROGRESS KURIKULUM</h3><div class="tiny muted">${done.length} dari ${guideItems.length} tahap selesai</div></div><strong style="color:var(--green);font-size:22px">${Math.round(done.length/guideItems.length*100)}%</strong></div><div class="bar" style="margin:12px 0"><i style="width:${done.length/guideItems.length*100}%"></i></div><div class="steps">${guideItems.map((s,i)=>`<div class="step ${done.includes(i)?'done':''}"><div class="stepnum">${done.includes(i)?'✓':i+1}</div><div style="flex:1"><b>${s[0]}</b><p>${s[1]}</p></div><button class="btn" data-guide="${i}">${done.includes(i)?'REVISIT':'OPEN STEP'}</button></div>`).join('')}</div><div class="btns"><button class="btn orange" data-action="resetGuide">RESET PROGRESS</button></div></section>`}
-function walletPage(){let rows=state.wallets.map(w=>`<tr><td><b>${esc(w.name)}</b><br><span class="muted mono">${esc(w.id)}</span></td><td class="mono">${esc(w.address)}</td><td>${fmt(balance(w.id))}</td><td>${fmt(balance(w.id,['unspent']))}</td><td><button class="btn" data-detail-wallet="${esc(w.id)}">DETAIL</button></td></tr>`).join('');return `${pageHead('Wallet Studio','Buat wallet, distribusikan BTC virtual, dan amati saldo berbasis UTXO.','IDENTITY / KEY CONCEPTS')}<div class="g2"><section class="panel"><h3>GENERATE WALLET</h3><div class="field"><label>WALLET LABEL</label><input id="walletName" maxlength="32" placeholder="Contoh: Main Wallet"></div><div class="field"><label>INITIAL SIMULATED BALANCE (BTC)</label><input id="initialBalance" type="number" min="0.00000001" max="21000000" step="0.00000001" value="1.00000000"></div><button class="btn primary" id="createWallet">GENERATE IDENTITY + UTXO</button><p class="tiny muted">Alamat dan identitas dibuat khusus untuk sandbox. Bukan private key atau alamat Bitcoin yang dapat menerima BTC.</p></section><section class="panel"><h3>WALLET MODEL</h3><div class="flow"><div class="node"><b>IDENTITY</b><small>local ID</small></div><span class="arrow">→</span><div class="node"><b>UTXO SET</b><small>owned outputs</small></div><span class="arrow">→</span><div class="node"><b>BALANCE</b><small>derived value</small></div></div><p class="tiny muted">Saldo dihitung dari UTXO unspent dan reserved. Available balance hanya menghitung UTXO unspent.</p></section></div><section class="panel" style="margin-top:12px"><h3>WALLET REGISTRY</h3>${rows?table(['WALLET','SIMULATED ADDRESS','TOTAL BTC','AVAILABLE BTC','ACTION'],rows):empty('Belum ada wallet. Buat wallet pertama di panel atas.')}</section>`}
-function utxoPage(){let rows=state.utxos.map(u=>`<tr><td class="mono">${esc(u.id)}</td><td>${esc(wallet(u.owner)?.name||'Unknown')}</td><td>${fmt(u.value)}</td><td>${badge(u.status)}</td><td>${esc(u.createdBy||'GENESIS ALLOCATION')}</td></tr>`).join('');return `${pageHead('UTXO Explorer','Setiap output adalah unit nilai yang dapat dipilih sebagai input transaksi.','UNSPENT TRANSACTION OUTPUT')}<div class="g3"><div class="metric"><label>Unspent</label><strong>${state.utxos.filter(u=>u.status==='unspent').length}</strong></div><div class="metric"><label>Reserved</label><strong>${state.utxos.filter(u=>u.status==='reserved').length}</strong></div><div class="metric"><label>Spent</label><strong>${state.utxos.filter(u=>u.status==='spent').length}</strong></div></div><section class="panel"><h3>OUTPUT LEDGER</h3>${rows?table(['UTXO ID','OWNER','VALUE BTC','STATE','ORIGIN'],rows):empty('UTXO belum tersedia. Buat wallet untuk menghasilkan output awal.')}</section>`}
-function builderPage(){let opts=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} · ${fmt(balance(w.id,['unspent']))} BTC available</option>`).join('');return `${pageHead('Transaction Workbench','Bentuk transaksi dari input UTXO, tetapkan output, fee, dan change.','TRANSACTION CONSTRUCTION')}<div class="g2"><section class="panel"><h3>TRANSACTION PARAMETERS</h3><div class="field"><label>SENDER WALLET</label><select id="sender">${opts||'<option value="">Create wallet first</option>'}</select></div><div class="field"><label>RECIPIENT WALLET</label><select id="recipient">${opts||'<option value="">Create wallet first</option>'}</select></div><div class="field"><label>AMOUNT (BTC)</label><input id="txAmount" type="number" min="0.00000001" step="0.00000001" placeholder="0.25000000"></div><div class="field"><label>FEE RATE (SAT/VB)</label><input id="feeRate" type="number" min="1" max="1000" value="${state.settings.feeRate||2}"></div><div class="btns"><button class="btn primary" id="previewTx">PREVIEW INPUT SELECTION</button><button class="btn orange" id="submitTx" disabled>CREATE + BROADCAST</button></div><div class="terminal" id="txPreview">Menunggu parameter transaksi...</div></section><section class="panel"><h3>TRANSACTION ANATOMY</h3><div class="visualstage"><canvas id="txCanvas"></canvas><div class="stagecaption">INPUT UTXO → OUTPUT + CHANGE → FEE</div></div><div id="txBreakdown" class="tiny muted" style="margin-top:10px">Visualisasi akan menampilkan komposisi transaksi setelah preview.</div></section></div>`}
-function mempoolPage(){let rows=[...state.mempool].sort((a,b)=>b.feeRate-a.feeRate).map((t,i)=>`<tr><td>${i+1}</td><td class="mono">${esc(t.txid)}</td><td>${fmt(t.amount)}</td><td>${Number(t.feeRate).toFixed(1)}</td><td>${t.inputs.length}</td><td>${badge(t.status)}</td></tr>`).join('');return `${pageHead('Mempool Observatory','Antrean transaksi pending yang menunggu dipilih oleh miner.','UNCONFIRMED TRANSACTIONS')}<div class="g2"><section class="panel"><h3>PROPAGATION SIMULATOR</h3><div class="visualstage"><canvas id="poolCanvas"></canvas><div class="stagecaption">LOCAL NODE RELAY VISUALIZATION</div></div><div class="btns"><button class="btn primary" id="propagate">SIMULATE PROPAGATION</button></div></section><section class="panel"><h3>POOL STATISTICS</h3><div class="g2"><div><div class="eyetag">PENDING COUNT</div><strong style="font-size:26px;color:var(--green)">${state.mempool.length}</strong></div><div><div class="eyetag">TOTAL FEES</div><strong style="font-size:20px;color:var(--orange)">${fmt(state.mempool.reduce((a,t)=>a+t.fee,0))}</strong></div></div><p class="tiny muted">Urutan tampilan menggunakan fee rate tertinggi. Simulasi tidak terhubung ke node Bitcoin.</p></section></div><section class="panel" style="margin-top:12px"><h3>UNCONFIRMED TRANSACTION QUEUE</h3>${rows?table(['PRIORITY','TXID','AMOUNT BTC','FEE RATE','INPUTS','STATUS'],rows):empty('Mempool kosong. Buat transaksi untuk mengisi antrean.')}</section>`}
-function miningPage(){return `${pageHead('Proof-of-Work Engine','Amati pencarian nonce, hash kandidat, dan pembentukan blok secara bertahap.','MINING / CONSENSUS SIMULATION')}<div class="g2"><section class="panel"><h3>MINING CONFIGURATION</h3><div class="field"><label>MAX TRANSACTIONS PER BLOCK</label><input id="capacity" type="number" min="1" max="100" value="${state.settings.capacity||10}"></div><div class="field"><label>DIFFICULTY — LEADING ZERO HEX</label><select id="difficulty">${[1,2,3,4].map(n=>`<option value="${n}" ${Number(state.settings.difficulty)===n?'selected':''}>${n} zero${n>1?'s':''} · ${'0'.repeat(n)}...</option>`).join('')}</select></div><div class="btns"><button class="btn primary" id="startMining" ${state.mempool.length?'':'disabled'}>START MINING</button><button class="btn danger" id="stopMining" disabled>STOP</button></div><div class="progressline"><span id="mineStatus">STANDBY</span><span id="nonceCount">0 NONCE</span></div><div class="bar"><i id="mineBar"></i></div><div class="tiny muted" id="mineTime">Menunggu proses.</div></section><section class="panel"><h3>LIVE HASH LAB</h3><div class="visualstage"><canvas id="mineCanvas"></canvas><div class="stagecaption">NONCE → SHA-256 → TARGET CHECK</div></div><div class="terminal" id="mineOutput" style="margin-top:10px">Mining engine standby. Mempool harus berisi transaksi pending.</div></section></div><p class="tiny muted" style="margin:10px 2px">Proof-of-work di sini memakai SHA-256 atas header edukasi dan target awalan nol heksadesimal. Ini bukan format header, target compact, difficulty adjustment, reward, atau konsensus Bitcoin sesungguhnya.</p>`}
-function chainPage(){let blocks=state.blocks.slice().reverse().map(b=>`<tr><td>#${b.height}</td><td class="mono hash">${esc(b.hash)}</td><td class="mono">${esc(short(b.prevHash))}</td><td>${(b.txids||[]).length}</td><td>${b.nonce}</td><td><button class="btn" data-block="${b.height}">INSPECT</button></td></tr>`).join('');return `${pageHead('Blockchain Observatory','Rantai blok menyimpan referensi hash blok sebelumnya dan transaksi terkonfirmasi.','IMMUTABLE LEDGER MODEL')}<section class="panel"><h3>CHAIN TIMELINE</h3><div class="blockviz">${state.blocks.length?state.blocks.map((b,i)=>`<div class="blockcard ${i===0?'genesis':''}"><strong>HEIGHT ${b.height}</strong><small>${esc(short(b.hash))}</small><small>${(b.txids||[]).length} TX · NONCE ${b.nonce}</small></div>${i<state.blocks.length-1?'<span class="arrow">→</span>':''}`).join(''):empty('Belum ada blok yang ditambang.')}</div></section><section class="panel" style="margin-top:12px"><h3>BLOCK INDEX</h3>${blocks?table(['HEIGHT','BLOCK HASH','PREVIOUS HASH','TX COUNT','NONCE','ACTION'],blocks):empty('Block index kosong.')}</section><div id="blockDetail"></div>`}
-function analyzerPage(){return `${pageHead('Transaction Forensics','Cari transaksi berdasarkan ID internal atau TXID simulasi.','TRANSACTION INSPECTION')}<section class="panel"><h3>LOOKUP TRANSACTION</h3><div class="field"><label>TRANSACTION ID / TXID</label><input id="lookupTx" placeholder="TX-000001 atau TXID..."></div><button class="btn primary" id="analyzeTx">ANALYZE</button><div id="txAnalysis" style="margin-top:12px">${empty('Masukkan ID transaksi untuk memulai analisis.')}</div></section>`}
-function securityPage(){return `${pageHead('Security & Integrity Lab','Jalankan audit struktur UTXO, accounting transaksi, mempool, Merkle root, dan rantai hash.','VERIFY EVERYTHING')}<div class="g2"><section class="panel"><h3>INTEGRITY SCAN</h3><p class="tiny muted">Audit menghitung ulang hash blok dan Merkle root menggunakan Web Crypto SHA-256.</p><button class="btn primary" id="runAudit">RUN FULL AUDIT</button><div class="terminal" id="auditOutput" style="margin-top:12px">Ready. Belum ada audit pada sesi ini.</div></section><section class="panel"><h3>SECURITY CHECKLIST</h3><div class="steps">${['UTXO ID uniqueness','UTXO owner and status','Transaction value conservation','Double-spend detection','Mempool consistency','Block header recomputation','Merkle root recomputation','Previous-hash continuity','Confirmed transaction membership'].map((x,i)=>`<div class="step"><div class="stepnum">${i+1}</div><div><b>${x}</b><p>Verifikasi struktur data dan aturan simulasi.</p></div></div>`).join('')}</div></section></div>`}
-function networkPage(){return `${pageHead('Network Topology','Visualisasi node relay konseptual untuk memahami penyebaran transaksi dan blok.','PEER-TO-PEER CONCEPT')}<div class="g2"><section class="panel"><h3>SIMULATED PEER NETWORK</h3><div class="visualstage"><canvas id="networkCanvas"></canvas><div class="stagecaption">NO REAL PEER CONNECTIONS</div></div><div class="btns"><button class="btn primary" id="networkRun">RUN NODE PROPAGATION</button><button class="btn orange" id="networkReset">RESET VIEW</button></div></section><section class="panel"><h3>NODE EVENT STREAM</h3><div class="terminal" id="networkLog">NODE-01  ONLINE · LOCAL
-NODE-02  ONLINE · LOCAL
-NODE-03  ONLINE · LOCAL
-NODE-04  ONLINE · LOCAL
-AWAITING PROPAGATION EVENT...</div></section></div>`}
-function historyPage(){let rows=state.history.map(x=>`<tr><td>${new Date(x.time).toLocaleString('id-ID')}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td></tr>`).join('');return `${pageHead('Activity & Data Center','Riwayat operasi, backup, restore, dan pengelolaan state simulasi.','PERSISTENCE / ARCHIVE')}<div class="g2"><section class="panel"><h3>FULL STATE BACKUP</h3><p class="tiny muted">Ekspor wallet, UTXO, transaksi, mempool, blockchain, panduan, dan riwayat.</p><div class="btns"><button class="btn primary" id="exportBackup">EXPORT JSON BACKUP</button><button class="btn" id="exportHistory">EXPORT ACTIVITY CSV</button></div><div class="field"><label>RESTORE BACKUP JSON</label><input id="restoreFile" type="file" accept="application/json,.json"></div><div class="tiny muted" id="backupStatus">Restore akan mengganti seluruh state lokal setelah konfirmasi.</div></section><section class="panel"><h3>DATA CONTROLS</h3><p class="tiny muted">Reset menghapus data simulasi V7 dari penyimpanan browser ini. Ekspor backup sebelum reset jika ingin menyimpan progres.</p><div class="btns"><button class="btn orange" id="exportRaw">EXPORT RAW STATE</button><button class="btn danger" id="resetAll">RESET LABORATORY</button></div><div class="terminal" style="margin-top:12px">STORAGE KEY
-${KEY}
-SCHEMA VERSION
-7.0
-BACKUP FORMAT
-MASFERDBITCOIN-V7-JSON</div></section></div><section class="panel" style="margin-top:12px"><div class="split"><h3>EVENT LEDGER (${state.history.length})</h3><button class="btn danger" id="clearHistory">CLEAR HISTORY</button></div>${rows?table(['TIMESTAMP','EVENT','DETAIL'],rows):empty('Belum ada catatan aktivitas.')}</section>`}
-function bindPage(){ $$('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go));$$('[data-guide]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.guide);if(!state.guideDone.includes(i)){state.guideDone.push(i);save();log('GUIDE_STEP',guideItems[i][0]+' opened')}openPage(guideItems[i][2])});$$('[data-action="resetGuide"]').forEach(b=>b.onclick=()=>{state.guideDone=[];save();render()});
-if($('#createWallet'))$('#createWallet').onclick=()=>{let name=$('#walletName').value.trim()||`Wallet ${state.counters.wallet+1}`,amount=Number($('#initialBalance').value);if(!Number.isFinite(amount)||amount<0||amount>21000000){toast('Nominal awal tidak valid.');return}state.counters.wallet++;let id=uid('WALLET',state.counters.wallet),address='mfsim1'+randomHex(30);state.wallets.push({id,name,address,createdAt:new Date().toISOString()});if(amount>0){state.counters.utxo++;state.utxos.push({id:uid('UTXO',state.counters.utxo),owner:id,value:amount,status:'unspent',createdBy:'GENESIS ALLOCATION',createdAt:new Date().toISOString()})}log('WALLET_CREATED',`${name} · ${fmt(amount)} BTC simulated`);toast('Wallet simulasi berhasil dibuat.');render()};
-if($('#previewTx'))$('#previewTx').onclick=previewTransaction;if($('#submitTx'))$('#submitTx').onclick=createTransaction;if($('#startMining'))$('#startMining').onclick=startMining;if($('#stopMining'))$('#stopMining').onclick=()=>{mining=false;toast('Mining dihentikan.');};
-if($('#propagate'))$('#propagate').onclick=()=>{animateCanvas($('#poolCanvas'),'pool');toast('Animasi propagasi lokal dimulai.')};if($('#runAudit'))$('#runAudit').onclick=runAudit;if($('#analyzeTx'))$('#analyzeTx').onclick=analyzeTransaction;
-$$('[data-block]').forEach(b=>b.onclick=()=>inspectBlock(Number(b.dataset.block)));$$('[data-detail-wallet]').forEach(b=>b.onclick=()=>{let w=wallet(b.dataset.detailWallet);if(w)showModal(`<h3>${esc(w.name)}</h3><p class="mono">${esc(w.address)}</p><p>Total: <b>${fmt(balance(w.id))} BTC</b></p><p>Available: <b>${fmt(balance(w.id,['unspent']))} BTC</b></p><button class="btn" data-close> CLOSE </button>`)});
-if($('#networkRun'))$('#networkRun').onclick=()=>{animateCanvas($('#networkCanvas'),'network');$('#networkLog').textContent='ORIGIN NODE  →  NODE-02  RELAYED\nNODE-02     →  NODE-03  RELAYED\nNODE-03     →  NODE-04  RELAYED\nALL LOCAL NODES RECEIVED SIMULATED EVENT';};if($('#networkReset'))$('#networkReset').onclick=()=>{$('#networkLog').textContent='NODE-01  ONLINE · LOCAL\nNODE-02  ONLINE · LOCAL\nNODE-03  ONLINE · LOCAL\nNODE-04  ONLINE · LOCAL\nAWAITING PROPAGATION EVENT...';drawNetwork($('#networkCanvas'))};
-if($('#exportBackup'))$('#exportBackup').onclick=exportBackup;if($('#exportRaw'))$('#exportRaw').onclick=exportBackup;if($('#exportHistory'))$('#exportHistory').onclick=exportCSV;if($('#restoreFile'))$('#restoreFile').onchange=restoreBackup;if($('#resetAll'))$('#resetAll').onclick=resetLab;if($('#clearHistory'))$('#clearHistory').onclick=()=>{if(confirm('Hapus seluruh activity history?')){state.history=[];save();render()}};
-if($('#txCanvas'))drawTx($('#txCanvas'));if($('#poolCanvas'))drawNetwork($('#poolCanvas'));if($('#networkCanvas'))drawNetwork($('#networkCanvas'));if($('#mineCanvas'))drawMining($('#mineCanvas'));
+function load(){
+  for(const key of [KEY,...PREV]){
+    try{const raw=localStorage.getItem(key);if(!raw)continue;const x=JSON.parse(raw);if(!validState(x))continue;const f=fresh();
+      return {...f,...x,version:7,counters:{...f.counters,...x.counters},settings:{...f.settings,...x.settings},
+        wallets:x.wallets.filter(w=>w&&w.id),utxos:x.utxos.filter(u=>u&&u.id),transactions:x.transactions.filter(t=>t&&t.id),
+        mempool:x.mempool.filter(t=>t&&t.id),blocks:x.blocks.filter(b=>b&&Number.isInteger(Number(b.height))),history:x.history.slice(0,500)};
+    }catch{}
+  }
+  return fresh();
 }
-function randomHex(n){let a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
-function previewTransaction(){let sender=$('#sender').value,recipient=$('#recipient').value,amount=Number($('#txAmount').value),rate=Number($('#feeRate').value);if(!wallet(sender)||!wallet(recipient)||sender===recipient){toast('Pilih dua wallet yang berbeda.');return}if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(rate)||rate<1||rate>1000){toast('Nominal atau fee rate tidak valid.');return}let selected=state.utxos.filter(u=>u.owner===sender&&u.status==='unspent').sort((a,b)=>b.value-a.value),fee=rate*150/1e8,inputs=[],sum=0;for(let u of selected){inputs.push(u);sum+=u.value;if(sum>=amount+fee)break}let p=$('#txPreview'),btn=$('#submitTx');if(sum<amount+fee){p.textContent=`INSUFFICIENT FUNDS\nAvailable: ${fmt(balance(sender,['unspent']))} BTC\nRequired:  ${fmt(amount+fee)} BTC`;btn.disabled=true;return}let change=sum-amount-fee;p.textContent=`INPUT SELECTION\n${inputs.map(x=>x.id+'  '+fmt(x.value)).join('\n')}\nTOTAL INPUT   ${fmt(sum)} BTC\nRECIPIENT     ${fmt(amount)} BTC\nMINER FEE     ${fmt(fee)} BTC\nCHANGE        ${fmt(change)} BTC\nFEE RATE      ${rate} sat/vB\nEST. VSIZE    150 vB\n\nREADY TO BROADCAST`;$('#txBreakdown').innerHTML=`<b style="color:var(--green)">${inputs.length} input(s)</b> selected · <b>${fmt(sum)} BTC</b> input value · <b style="color:var(--orange)">${fmt(fee)} BTC</b> fee · <b>${fmt(change)} BTC</b> change.`;btn.disabled=false;btn.dataset.plan=JSON.stringify({sender,recipient,amount,rate,fee,change,inputs:inputs.map(x=>x.id),sum});drawTx($('#txCanvas'),{inputs:inputs.length,amount,fee,change})}
-function createTransaction(){let btn=$('#submitTx'),plan;try{plan=JSON.parse(btn.dataset.plan||'null')}catch{}if(!plan)return;let inputs=plan.inputs.map(id=>state.utxos.find(u=>u.id===id));if(inputs.some(u=>!u||u.status!=='unspent')){toast('UTXO berubah. Silakan preview ulang.');btn.disabled=true;return}let sum=inputs.reduce((a,u)=>a+u.value,0);if(Math.abs(sum-plan.amount-plan.fee-plan.change)>1e-8){toast('Accounting tidak seimbang.');return}for(let u of inputs)u.status='reserved';state.counters.tx++;let id=uid('TX',state.counters.tx),txid=randomHex(32),outputs=[{owner:plan.recipient,value:plan.amount}];if(plan.change>1e-8)outputs.push({owner:plan.sender,value:plan.change});let tx={id,txid,from:plan.sender,to:plan.recipient,inputs:plan.inputs,outputs,amount:plan.amount,fee:plan.fee,feeRate:plan.rate,inputTotal:sum,change:plan.change,status:'pending',createdAt:new Date().toISOString(),vsize:150};state.transactions.push(tx);state.mempool.push(tx);state.settings.feeRate=plan.rate;log('TX_BROADCAST',`${id} · ${fmt(plan.amount)} BTC · fee ${fmt(plan.fee)}`);toast('Transaksi masuk mempool simulasi.');render()}
-async function sha256(s){let data=new TextEncoder().encode(String(s));let hash=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-async function merkleRoot(txids){if(!txids.length)return sha256('');let level=await Promise.all(txids.map(x=>sha256(x)));while(level.length>1){let next=[];for(let i=0;i<level.length;i+=2)next.push(await sha256(level[i]+(level[i+1]||level[i])));level=next}return level[0]}
+let state=load();
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));$('#saveState').textContent='● SAVED';$('#saveState').style.color='var(--g)';return true}
+  catch{$('#saveState').textContent='● SAVE ERR';$('#saveState').style.color='var(--red)';toast('Penyimpanan browser penuh');return false}
+}
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function log(type,detail){state.history.unshift({id:'EVT-'+Date.now()+'-'+Math.random().toString(16).slice(2,7),time:new Date().toISOString(),type,detail:String(detail)});state.history=state.history.slice(0,500);save()}
+function balance(owner,status=['unspent','reserved']){return state.utxos.filter(u=>u.owner===owner&&status.includes(u.status)).reduce((a,u)=>a+Number(u.value||0),0)}
+function totalBalance(){return state.utxos.filter(u=>['unspent','reserved'].includes(u.status)).reduce((a,u)=>a+Number(u.value||0),0)}
+function availCount(){return state.utxos.filter(u=>u.status==='unspent').length}
+function wallet(id){return state.wallets.find(w=>w.id===id)}
+function renderMetrics(){
+  $('#mBalance').textContent=fmt(totalBalance());
+  $('#mUtxo').textContent=availCount();
+  $('#mUtxoSub').textContent=state.utxos.filter(u=>u.status==='reserved').length+' reserved · '+state.utxos.filter(u=>u.status==='spent').length+' spent';
+  $('#mPool').textContent=state.mempool.length;
+  $('#mHeight').textContent=state.blocks.length?state.blocks.at(-1).height:'—';
+  $('#mBlockSub').textContent=state.blocks.length+' simulated blocks';
+}
+
+/* ==================== CRYPTO HELPERS (REAL WEB CRYPTO SHA-256) ==================== */
+function randomHex(n){const a=new Uint8Array(n);if(globalThis.crypto&&crypto.getRandomValues){crypto.getRandomValues(a)}else{for(let i=0;i<n;i++)a[i]=Math.floor(Math.random()*256)}return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const SHA256_K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256Pure(bytes){
+  const rr=(v,n)=>(v>>>n)|(v<<(32-n));
+  const l=bytes.length,bl=((l+9+63)&~63);
+  const buf=new Uint8Array(bl);buf.set(bytes);buf[l]=0x80;
+  const dv=new DataView(buf.buffer);
+  const bitsHi=Math.floor((l*8)/0x100000000),bitsLo=(l*8)>>>0;
+  dv.setUint32(bl-8,bitsHi,false);dv.setUint32(bl-4,bitsLo,false);
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  const w=new Uint32Array(64);
+  for(let i=0;i<bl;i+=64){
+    for(let j=0;j<16;j++)w[j]=dv.getUint32(i+j*4,false);
+    for(let j=16;j<64;j++){const s0=rr(w[j-15],7)^rr(w[j-15],18)^(w[j-15]>>>3);const s1=rr(w[j-2],17)^rr(w[j-2],19)^(w[j-2]>>>10);w[j]=(w[j-16]+s0+w[j-7]+s1)>>>0}
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for(let j=0;j<64;j++){
+      const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^((~e)&g),t1=(h+S1+ch+SHA256_K[j]+w[j])>>>0;
+      const S0=rr(a,2)^rr(a,13)^rr(a,22),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;
+  }
+  return [h0,h1,h2,h3,h4,h5,h6,h7].map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+async function sha256(s){const data=new TextEncoder().encode(String(s));if(globalThis.crypto&&crypto.subtle&&crypto.subtle.digest){const hash=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('')}return sha256Pure(data)}
+async function merkleLevels(txids){
+  if(!txids.length)return [[await sha256('')]];
+  let level=await Promise.all(txids.map(x=>sha256(x)));
+  const levels=[level];
+  while(level.length>1){
+    const next=[];
+    for(let i=0;i<level.length;i+=2)next.push(await sha256(level[i]+(level[i+1]||level[i])));
+    level=next;levels.push(level);
+  }
+  return levels;
+}
+async function merkleRoot(txids){const lv=await merkleLevels(txids);return lv[lv.length-1][0]}
 async function headerHash(b){return sha256([b.height,b.prevHash,b.merkleRoot,b.timestamp,b.nonce].join('|'))}
-function validatePending(txs){let errors=[],seen=new Set();for(let tx of txs){if(tx.status!=='pending')errors.push(`${tx.id}: status bukan pending`);if(!Array.isArray(tx.inputs)||!tx.inputs.length)errors.push(`${tx.id}: input kosong`);for(let id of tx.inputs){if(seen.has(id))errors.push(`Double spend input ${id}`);seen.add(id);let u=state.utxos.find(x=>x.id===id);if(!u||u.status!=='reserved')errors.push(`${tx.id}: input ${id} tidak reserved`)}let out=(tx.outputs||[]).reduce((a,o)=>a+Number(o.value||0),0);if(Math.abs(Number(tx.inputTotal)-out-Number(tx.fee))>1e-8)errors.push(`${tx.id}: accounting mismatch`)}return errors}
-function prepareSettlement(txs){let inputs=new Set(),outputs=[];for(let tx of txs){for(let id of tx.inputs){let u=state.utxos.find(x=>x.id===id);if(!u||u.status!=='reserved'||inputs.has(id))return {ok:false,error:'Input berubah atau konflik double-spend.'};inputs.add(id)}let total=tx.outputs.reduce((a,o)=>a+Number(o.value),0);if(Math.abs(tx.inputTotal-total-tx.fee)>1e-8)return {ok:false,error:'Nilai input/output/fee tidak seimbang.'};for(let [i,o] of tx.outputs.entries()){if(!wallet(o.owner)||!Number.isFinite(o.value)||o.value<=0)return {ok:false,error:'Output tidak valid.'};outputs.push({id:uid('UTXO',state.counters.utxo+outputs.length+1),owner:o.owner,value:o.value,status:'unspent',createdBy:tx.id,outputIndex:i,createdAt:new Date().toISOString()})}}return {ok:true,inputs:[...inputs],outputs,txids:txs.map(t=>t.id)}}
-function commitSettlement(plan){for(let id of plan.inputs){let u=state.utxos.find(x=>x.id===id);u.status='spent'}for(let u of plan.outputs){state.counters.utxo++;state.utxos.push(u)}let set=new Set(plan.txids);for(let id of set){let tx=state.transactions.find(t=>t.id===id);tx.status='confirmed';tx.confirmedAt=new Date().toISOString()}state.mempool=state.mempool.filter(t=>!set.has(t.id))}
-async function startMining(){if(mining||!state.mempool.length)return;let cap=Math.max(1,Math.min(100,Number($('#capacity').value)||10)),difficulty=Math.max(1,Math.min(4,Number($('#difficulty').value)||1));state.settings={...state.settings,capacity:cap,difficulty};let selected=[...state.mempool].sort((a,b)=>b.feeRate-a.feeRate).slice(0,cap),errors=validatePending(selected);if(errors.length){toast('Mining dibatalkan: '+errors[0]);return}mining=true;$('#startMining').disabled=true;$('#stopMining').disabled=false;$('#mineStatus').textContent='PREPARING';$('#mineOutput').textContent='Building candidate block...';let start=performance.now(),nonce=0,found=null,prev=state.blocks.at(-1)?.hash||'0'.repeat(64),txids=selected.map(t=>t.txid),root=await merkleRoot(txids),height=state.blocks.length,timestamp=new Date().toISOString(),target='0'.repeat(difficulty),max=1500000;try{while(mining&&nonce<max){let limit=Math.min(nonce+120,max);for(;nonce<limit;nonce++){let candidate={height,prevHash:prev,merkleRoot:root,timestamp,nonce};let hash=await headerHash(candidate);if(hash.startsWith(target)){found={...candidate,hash};break}}$('#nonceCount').textContent=nonce.toLocaleString('id-ID')+' NONCE';$('#mineTime').textContent=((performance.now()-start)/1000).toFixed(2)+' s elapsed';$('#mineStatus').textContent='SEARCHING';$('#mineBar').style.width=Math.min(99,nonce/max*100)+'%';drawMining($('#mineCanvas'),nonce,target);if(found)break;await new Promise(r=>setTimeout(r,0))}if(!mining)return;if(!found)throw Error('Nonce limit tercapai. Turunkan difficulty.');let plan=prepareSettlement(selected);if(!plan.ok)throw Error(plan.error);commitSettlement(plan);let block={...found,difficulty,txids,transactions:selected.map(t=>t.id),fees:selected.reduce((a,t)=>a+t.fee,0),timestamp};state.blocks.push(block);state.counters.block=state.blocks.length;log('BLOCK_MINED',`Block #${height} · ${selected.length} tx · nonce ${nonce}`);save();$('#mineStatus').textContent='BLOCK FOUND';$('#mineBar').style.width='100%';$('#mineOutput').textContent=`BLOCK ACCEPTED\nHEIGHT       ${height}\nNONCE        ${nonce}\nHASH         ${found.hash}\nMERKLE ROOT  ${root}\nTRANSACTIONS ${selected.length}\nTOTAL FEES   ${fmt(block.fees)} BTC\nELAPSED      ${((performance.now()-start)/1000).toFixed(2)} s`;toast(`Block #${height} berhasil dibentuk.`);render()}catch(e){$('#mineStatus').textContent='ERROR';$('#mineOutput').textContent='MINING ERROR\n'+e.message;toast(e.message)}finally{mining=false;if($('#stopMining'))$('#stopMining').disabled=true;if($('#startMining'))$('#startMining').disabled=state.mempool.length===0}}
-async function runAudit(){let out=$('#auditOutput');out.textContent='AUDIT RUNNING...\n';let issues=[],checks=0;const check=(ok,msg)=>{checks++;if(!ok)issues.push(msg)};let ids=new Set();for(let u of state.utxos){check(!ids.has(u.id),'Duplicate UTXO: '+u.id);ids.add(u.id);check(!!wallet(u.owner),'Unknown UTXO owner: '+u.id);check(['unspent','reserved','spent'].includes(u.status),'Invalid UTXO status: '+u.id);check(Number.isFinite(Number(u.value))&&u.value>0,'Invalid UTXO value: '+u.id)}let spent=new Set();for(let tx of state.transactions){let outputs=(tx.outputs||[]).reduce((a,o)=>a+Number(o.value||0),0);check(Math.abs(Number(tx.inputTotal)-outputs-Number(tx.fee))<1e-8,'Accounting mismatch: '+tx.id);for(let id of tx.inputs||[]){check(!spent.has(id),'Double-spend: '+id);spent.add(id);let u=state.utxos.find(x=>x.id===id);check(!!u,'Missing input: '+id);if(u)check(tx.status==='pending'?u.status==='reserved':u.status==='spent','Input state mismatch: '+tx.id+'/'+id)}}for(let tx of state.mempool){check(tx.status==='pending','Mempool status mismatch: '+tx.id);check(state.transactions.some(t=>t.id===tx.id),'Mempool registry mismatch: '+tx.id)}for(let tx of state.transactions.filter(t=>t.status==='pending'))check(state.mempool.some(m=>m.id===tx.id),'Pending tx absent from mempool: '+tx.id);for(let i=0;i<state.blocks.length;i++){let b=state.blocks[i];check(Number(b.height)===i,'Block height mismatch: '+b.height);check(b.prevHash===(i?state.blocks[i-1].hash:'0'.repeat(64)),'Previous hash mismatch: '+b.height);check(Array.isArray(b.txids)&&Array.isArray(b.transactions)&&b.txids.length===b.transactions.length,'Block tx index mismatch: '+b.height);for(let id of b.transactions||[]){let tx=state.transactions.find(t=>t.id===id);check(!!tx&&tx.status==='confirmed','Invalid confirmed tx reference: '+id)}let h=await headerHash(b);check(h===b.hash,'Block hash mismatch: '+b.height);let mr=await merkleRoot(b.txids||[]);check(mr===b.merkleRoot,'Merkle root mismatch: '+b.height);check(String(b.hash).startsWith('0'.repeat(Number(b.difficulty)||1)),'Proof-of-work invalid: '+b.height)}out.textContent=`AUDIT COMPLETE\nCHECKS EXECUTED: ${checks}\nISSUES FOUND: ${issues.length}\nRESULT: ${issues.length?'REVIEW REQUIRED':'ALL CHECKS PASSED'}\n\n`+(issues.length?issues.map((x,i)=>`${i+1}. ${x}`).join('\n'):'No structural inconsistencies detected in the current simulated state.');out.style.color=issues.length?'var(--red)':'var(--green)';log('SECURITY_AUDIT',`${checks} checks · ${issues.length} issues`)}
-function inspectBlock(height){let b=state.blocks.find(x=>x.height===height);if(!b)return;$('#blockDetail').innerHTML=`<section class="panel" style="margin-top:12px"><div class="split"><h3>BLOCK #${b.height} INSPECTOR</h3><button class="btn" id="closeBlock">CLOSE</button></div><p class="tiny muted">Timestamp: ${esc(b.timestamp)}</p><p class="tiny">Hash</p><div class="mono hash">${esc(b.hash)}</div><p class="tiny">Previous hash</p><div class="mono hash">${esc(b.prevHash)}</div><p class="tiny">Merkle root</p><div class="mono hash">${esc(b.merkleRoot)}</div><div class="g3" style="margin-top:10px"><div>Nonce<br><b>${b.nonce}</b></div><div>Difficulty<br><b>${b.difficulty}</b></div><div>Transactions<br><b>${b.txids.length}</b></div></div><p class="tiny muted">TX IDs: ${b.transactions.map(esc).join(', ')||'—'}</p></section>`;$('#closeBlock').onclick=()=>$('#blockDetail').innerHTML=''}
-function analyzeTransaction(){let q=$('#lookupTx').value.trim().toLowerCase(),tx=state.transactions.find(t=>t.id.toLowerCase()===q||t.txid.toLowerCase()===q);$('#txAnalysis').innerHTML=tx?`<section class="panel"><div class="split"><h3>${esc(tx.id)}</h3>${badge(tx.status)}</div><p class="mono hash">TXID ${esc(tx.txid)}</p><div class="g3"><div><span class="tiny muted">AMOUNT</span><br><b>${fmt(tx.amount)} BTC</b></div><div><span class="tiny muted">FEE</span><br><b>${fmt(tx.fee)} BTC</b></div><div><span class="tiny muted">INPUT TOTAL</span><br><b>${fmt(tx.inputTotal)} BTC</b></div></div><p class="tiny">FROM: ${esc(wallet(tx.from)?.name||tx.from)}<br>TO: ${esc(wallet(tx.to)?.name||tx.to)}<br>INPUTS: ${tx.inputs.map(esc).join(', ')}<br>OUTPUTS: ${tx.outputs.map(o=>esc(wallet(o.owner)?.name||o.owner)+' '+fmt(o.value)).join(' · ')}</p></section>`:empty('Transaksi tidak ditemukan.')}
-function exportBackup(){let payload={format:'MASFERDBITCOIN-V7-BACKUP',version:7,exportedAt:new Date().toISOString(),state};download('masferdbitcoin-v7-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(payload,null,2),'application/json');toast('Backup JSON berhasil diekspor.')}
-function exportCSV(){let rows=[['time','event','detail'],...state.history.map(x=>[x.time,x.type,x.detail])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('masferdbitcoin-v7-activity.csv',csv,'text/csv');toast('Activity CSV diekspor.')}
-function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
-async function restoreBackup(ev){let file=ev.target.files[0];if(!file)return;try{let p=JSON.parse(await file.text());if(p.format!=='MASFERDBITCOIN-V7-BACKUP'||!validState(p.state))throw Error('Format atau struktur backup tidak valid.');if(!confirm('Restore akan mengganti seluruh data simulasi saat ini. Lanjutkan?'))return;let x=p.state;state={...fresh(),...x,version:7,counters:{...fresh().counters,...x.counters},settings:{...fresh().settings,...x.settings}};save();log('BACKUP_RESTORED','Full backup V7 restored');$('#backupStatus').textContent='Restore berhasil.';render();toast('Backup dipulihkan.')}catch(e){$('#backupStatus').textContent='Restore gagal: '+e.message;toast('Restore gagal: '+e.message)}finally{ev.target.value=''}}
-function resetLab(){if(!confirm('Reset akan menghapus seluruh wallet, UTXO, transaksi, blok, dan riwayat lokal. Lanjutkan?'))return;mining=false;state=fresh();save();log('LAB_RESET','Laboratory state reset');toast('Laboratorium direset.');render()}
-function showModal(html){$('#modalRoot').innerHTML=`<div class="modal" id="modal"><div class="modalbox">${html}</div></div>`;$('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))$('#modalRoot').innerHTML=''}}
-function drawTx(canvas,data={inputs:0,amount:0,fee:0,change:0}){if(!canvas)return;let c=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||500,h=canvas.clientHeight||210;canvas.width=w*dpr;canvas.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);let nodes=[{x:w*.16,y:h*.5,t:'INPUT UTXO',s:data.inputs+' selected',col:'#70c4ff'},{x:w*.5,y:h*.5,t:'TX ENGINE',s:'VALIDATE + SIGN',col:'#45ffa4'},{x:w*.84,y:h*.3,t:'RECIPIENT',s:data.amount?fmt(data.amount)+' BTC':'OUTPUT',col:'#45ffa4'},{x:w*.84,y:h*.7,t:'CHANGE + FEE',s:data.change?fmt(data.change)+' BTC':'WAITING',col:'#f7931a'}];c.strokeStyle='#2b6746';c.lineWidth=2;[[0,1],[1,2],[1,3]].forEach(([a,b])=>{c.beginPath();c.moveTo(nodes[a].x,nodes[a].y);c.lineTo(nodes[b].x,nodes[b].y);c.stroke()});nodes.forEach((n,i)=>{c.beginPath();c.arc(n.x,n.y,20,0,Math.PI*2);c.fillStyle='#0c2819';c.fill();c.strokeStyle=n.col;c.lineWidth=2;c.stroke();c.fillStyle=n.col;c.font='bold 9px monospace';c.textAlign='center';c.fillText(n.t,n.x,n.y+36);c.fillStyle='#8aa995';c.font='8px monospace';c.fillText(n.s,n.x,n.y+49)});}
-function drawNetwork(canvas){if(!canvas)return;let c=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||500,h=canvas.clientHeight||210;canvas.width=w*dpr;canvas.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);let pts=[[w*.5,h*.48],[w*.2,h*.25],[w*.8,h*.25],[w*.22,h*.78],[w*.78,h*.78],[w*.5,h*.12]];c.strokeStyle='#24583a';c.lineWidth=1.5;pts.slice(1).forEach(p=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(p[0],p[1]);c.stroke()});pts.forEach((p,i)=>{c.beginPath();c.arc(p[0],p[1],i?12:17,0,Math.PI*2);c.fillStyle=i?'#0c2819':'#183c26';c.fill();c.strokeStyle=i?'#45ffa4':'#f7931a';c.stroke();c.fillStyle=i?'#a9eac1':'#f7931a';c.font='9px monospace';c.textAlign='center';c.fillText(i?'N'+i:'YOU',p[0],p[1]+3)})}
-function drawMining(canvas,nonce=0,target='0'){if(!canvas)return;let c=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||500,h=canvas.clientHeight||210;canvas.width=w*dpr;canvas.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#83a391';c.font='10px monospace';c.fillText('NONCE SEARCH',16,25);c.fillStyle='#45ffa4';c.font='bold 22px monospace';c.fillText(Number(nonce).toLocaleString('id-ID'),16,58);c.fillStyle='#f7931a';c.font='10px monospace';c.fillText('TARGET '+target+'…',16,83);let x=16,y=112,bw=Math.max(3,(w-32)/30);for(let i=0;i<30;i++){let on=(i<Math.min(30,Math.floor(Math.log10(nonce+1)*5)));c.fillStyle=on?'#45ffa4':'#173323';c.fillRect(x+i*(bw+2),y,bw,13)}c.fillStyle='#83a391';c.font='9px monospace';c.fillText('HASH CANDIDATE → TARGET CHECK → VALID BLOCK',16,155)}
-function animateCanvas(canvas,type){if(!canvas)return;let c=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||500,h=canvas.clientHeight||210;canvas.width=w*dpr;canvas.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);let start=performance.now(),duration=2200;function frame(now){let t=Math.min(1,(now-start)/duration);c.clearRect(0,0,w,h);let pts=[[w*.5,h*.5],[w*.2,h*.25],[w*.8,h*.25],[w*.2,h*.75],[w*.8,h*.75],[w*.5,h*.12]];c.strokeStyle='#24583a';pts.slice(1).forEach(p=>{c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(p[0],p[1]);c.stroke()});pts.forEach((p,i)=>{c.beginPath();c.arc(p[0],p[1],i?10:16,0,7);c.fillStyle=i?'#0c2819':'#183c26';c.fill();c.strokeStyle=i?'#45ffa4':'#f7931a';c.stroke()});let p=pts[1],q=pts[0],x=p[0]+(q[0]-p[0])*t,y=p[1]+(q[1]-p[1])*t;c.beginPath();c.arc(x,y,5,0,7);c.fillStyle='#f7931a';c.shadowBlur=16;c.shadowColor='#f7931a';c.fill();c.shadowBlur=0;if(t<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
-function clock(){$('#clock').textContent=new Date().toLocaleTimeString('id-ID',{hour12:false})}setInterval(clock,1000);clock();
-const matrix=$('#matrix'),ctx=matrix.getContext('2d');let mw=0,mh=0,drops=[];function resizeMatrix(){mw=matrix.width=innerWidth;mh=matrix.height=innerHeight;drops=Array(Math.ceil(mw/18)).fill(0).map(()=>Math.random()*-mh/18)}addEventListener('resize',resizeMatrix);resizeMatrix();function rain(){if(!document.hidden){ctx.fillStyle='rgba(3,7,6,.13)';ctx.fillRect(0,0,mw,mh);ctx.fillStyle='#45ffa4';ctx.font='14px monospace';let chars='010110101001₿$#<>/{}[]();:=+-*';for(let i=0;i<drops.length;i++){ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);if(drops[i]*18>mh&&Math.random()>.985)drops[i]=Math.random()*-14;drops[i]+=.28+Math.random()*.12}}requestAnimationFrame(rain)}requestAnimationFrame(rain);
-$$('.nav').forEach(b=>b.onclick=()=>openPage(b.dataset.page));if(!localStorage.getItem(KEY))log('V7_INITIALIZED',`Visual Cyber Lab V7 initialized${state.wallets.length?' with migrated state':''}`);else if(state.version!==7)log('V7_MIGRATION','Previous local state migrated to V7');state.version=7;save();render();
+function countLeadingZeros(hex){let c=0;for(let i=0;i<hex.length;i++){if(hex[i]==='0')c++;else break}return c}
+
+/* ==================== UI HELPERS ==================== */
+function stopCanvases(){if(txAnimRaf){cancelAnimationFrame(txAnimRaf);txAnimRaf=null}if(netAnimRaf){cancelAnimationFrame(netAnimRaf);netAnimRaf=null}}
+function pageHead(title,desc,tag='SYSTEM MODULE'){return `<div class="pagehead"><div><div class="eyetag">${tag}</div><h2>${title}</h2><p>${desc}</p></div></div>`}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||''}</tbody></table></div>`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function badge(s){const c=s==='spent'||s==='confirmed'?'blue':s==='reserved'||s==='pending'?'orange':s==='invalid'?'red':'';return `<span class="pill ${c}">${esc(s)}</span>`}
+function openPage(p,fromHash=false){if(!pages[p])p='dashboard';if(mining&&p!=='mining'){mining=false;toast('Mining dihentikan karena berpindah modul.')}stopCanvases();page=p;$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(!fromHash&&location.hash!=='#'+p){try{history.replaceState(null,'','#'+p)}catch{}}render();if(innerWidth<960)window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ==================== 12 MODULES ==================== */
+const pages={dashboard,guide,wallet:walletPage,utxo:utxoPage,builder:builderPage,mempool:mempoolPage,mining:miningPage,chain:chainPage,analyzer:analyzerPage,security:securityPage,network:networkPage,history:historyPage};
+function render(){renderMetrics();$('#view').innerHTML=(pages[page]||dashboard)();bindPage()}
+
+function dashboard(){
+  const recent=state.history.slice(0,6).map(x=>`<tr><td>${new Date(x.time).toLocaleTimeString('id-ID')}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td></tr>`).join('');
+  return `${pageHead('Command Dashboard','Ringkasan sistem, demo otomatis 1-klik, dan alur kriptografi nyata.','CORE / OVERVIEW')}
+  <div class="g2">
+    <section class="panel">
+      <h3>LIVE PIPELINE &amp; QUICK DEMO</h3>
+      <div class="flow">
+        <div class="node"><b>WALLET</b><small>SHA-256 key</small></div><span class="arrow">›</span>
+        <div class="node"><b>UTXO</b><small>input select</small></div><span class="arrow">›</span>
+        <div class="node"><b>MEMPOOL</b><small>P2P gossip</small></div><span class="arrow">›</span>
+        <div class="node"><b>BLOCK</b><small>real PoW</small></div>
+      </div>
+      <p class="tiny muted">Baru pertama kali buka? Klik <b>Demo Skenario</b> untuk langsung membuat wallet Alice &amp; Bob, UTXO, serta 2 transaksi SHA-256 nyata siap ditambang.</p>
+      <div class="btns">
+        <button class="btn primary" id="quickDemo">⚡ DEMO SKENARIO</button>
+        <button class="btn" data-go="wallet">WALLET</button>
+        <button class="btn" data-go="builder">TX BUILDER</button>
+        <button class="btn orange" data-go="mining">MINING</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h3>CHAIN TIMELINE</h3>
+      <div class="blockviz">${state.blocks.length?state.blocks.slice(-5).map((b,i)=>`<div class="blockcard ${b.height===0?'genesis':''}"><strong>BLOCK #${b.height}</strong><small>${esc(short(b.hash,8,6))}</small><small>${(b.txids||[]).length} TX · N:${b.nonce}</small></div>${i<Math.min(4,state.blocks.length-1)?'<span class="arrow">→</span>':''}`).join(''):empty('Belum ada blok. Jalankan Demo Skenario atau transaksi lalu mulai mining.')}</div>
+      <div class="progressline"><span>CHAIN INTEGRITY</span><span>${state.blocks.length} BLOCKS</span></div>
+      <div class="bar"><i style="width:${state.blocks.length?100:0}%"></i></div>
+    </section>
+  </div>
+  <div class="g3" style="margin-top:12px">
+    <section class="panel"><h3>WALLET COUNT</h3><strong style="font-size:26px;color:var(--g);font-family:var(--mono)">${state.wallets.length}</strong><p class="tiny muted">Identitas SHA-256 simulasi</p></section>
+    <section class="panel"><h3>TRANSACTIONS</h3><strong style="font-size:26px;color:var(--o);font-family:var(--mono)">${state.transactions.length}</strong><p class="tiny muted">Pending + confirmed</p></section>
+    <section class="panel"><h3>UTXO SUPPLY</h3><strong style="font-size:26px;color:var(--c);font-family:var(--mono)">${state.utxos.filter(u=>u.status!=='spent').length}</strong><p class="tiny muted">Unspent &amp; reserved</p></section>
+  </div>
+  <section class="panel" style="margin-top:12px">
+    <div class="split"><h3>RECENT ACTIVITY</h3><button class="btn" data-go="history">VIEW HISTORY</button></div>
+    ${recent?table(['TIME','EVENT','DETAIL'],recent):empty('Belum ada aktivitas. Klik ⚡ DEMO SKENARIO untuk langsung merasakan simulasi hidup.')}
+  </section>`;
+}
+
+const guideItems=[
+  ['Siapkan wallet','Buat identitas wallet simulasi berbasis fingerprint SHA-256.','wallet'],
+  ['Kenali UTXO','Amati output unspent, reserved, dan spent.','utxo'],
+  ['Bangun transaksi','Pilih input UTXO, fee rate, change & lihat digest SHA-256 nyata.','builder'],
+  ['Gossip mempool','Lihat propagasi multi-hop antar 6 node lokal.','mempool'],
+  ['Jalankan mining','Tonton pencarian nonce & stream hash SHA-256 real-time.','mining'],
+  ['Bedah Merkle Tree','Periksa blok, previous hash, dan pohon hash Merkle.','chain'],
+  ['Uji Tamper 1-Bit','Buktikan manipulasi 1 karakter menghancurkan hash blok.','security']
+];
+function guide(){
+  const done=state.guideDone||[];
+  return `${pageHead('Learning Protocol','Alur praktik langsung dari derivasi identitas sampai uji manipulasi blok.','GUIDED MODE')}
+  <section class="panel">
+    <div class="split"><div><h3>PROGRESS KURIKULUM</h3><div class="tiny muted">${done.length} dari ${guideItems.length} tahap selesai</div></div><strong style="color:var(--g);font-size:22px;font-family:var(--mono)">${Math.round(done.length/guideItems.length*100)}%</strong></div>
+    <div class="bar" style="margin:12px 0"><i style="width:${done.length/guideItems.length*100}%"></i></div>
+    <div class="steps">${guideItems.map((s,i)=>`<div class="step ${done.includes(i)?'done':''}"><div class="stepnum">${done.includes(i)?'✓':i+1}</div><div style="flex:1"><b>${s[0]}</b><p>${s[1]}</p></div><button class="btn" data-guide="${i}">${done.includes(i)?'REVISIT':'OPEN'}</button></div>`).join('')}</div>
+    <div class="btns"><button class="btn orange" data-action="resetGuide">RESET PROGRESS</button></div>
+  </section>`;
+}
+
+function walletPage(){
+  const rows=state.wallets.map(w=>`<tr><td><b>${esc(w.name)}</b><br><span class="muted mono">${esc(w.id)}</span></td><td class="mono">${esc(w.address)}<br><span class="tiny muted">FP: ${esc(short(w.pubkey||w.address,12,6))}</span></td><td>${fmt(balance(w.id))}</td><td>${fmt(balance(w.id,['unspent']))}</td><td><button class="btn" data-detail-wallet="${esc(w.id)}">DETAIL</button></td></tr>`).join('');
+  return `${pageHead('Wallet Studio','Buat wallet dengan fingerprint publik hasil SHA-256 nyata & UTXO awal.','IDENTITY / SHA-256')}
+  <div class="g2">
+    <section class="panel">
+      <h3>GENERATE WALLET</h3>
+      <div class="field"><label>WALLET LABEL</label><input id="walletName" maxlength="32" placeholder="Contoh: Alice Vault"></div>
+      <div class="field"><label>INITIAL SIMULATED BALANCE (BTC)</label><input id="initialBalance" type="number" min="0.00000001" max="21000000" step="0.00000001" value="1.50000000"></div>
+      <button class="btn primary" id="createWallet">GENERATE SHA-256 WALLET + UTXO</button>
+      <p class="tiny muted" style="margin-top:10px">Menggunakan Web Crypto SHA-256 dari seed acak 256-bit lokal untuk membentuk fingerprint pubkey &amp; alamat simulasi <code>mfsim1…</code>. Bukan private key sungguhan.</p>
+    </section>
+    <section class="panel">
+      <h3>KEY DERIVATION PIPELINE</h3>
+      <div class="flow"><div class="node"><b>CSPRNG</b><small>256-bit seed</small></div><span class="arrow">→</span><div class="node"><b>SHA-256</b><small>pubkey hash</small></div><span class="arrow">→</span><div class="node"><b>UTXO SET</b><small>owned output</small></div></div>
+      <p class="tiny muted">Setiap kali kamu membuat wallet, sistem menghitung hash nyata via <code>crypto.subtle.digest("SHA-256")</code> dan menerbitkan satu Genesis UTXO terpisah.</p>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:12px"><h3>WALLET REGISTRY</h3>${rows?table(['WALLET','ADDRESS & FINGERPRINT','TOTAL BTC','AVAILABLE BTC','ACTION'],rows):empty('Belum ada wallet. Buat wallet pertama di panel atas atau jalankan ⚡ Demo Skenario.')}</section>`;
+}
+
+function utxoPage(){
+  const rows=state.utxos.map(u=>`<tr><td class="mono">${esc(u.id)}</td><td>${esc(wallet(u.owner)?.name||'Unknown')}</td><td>${fmt(u.value)}</td><td>${badge(u.status)}</td><td>${esc(u.createdBy||'GENESIS ALLOCATION')}</td></tr>`).join('');
+  return `${pageHead('UTXO Explorer','Setiap koin adalah output diskret yang dipilih utuh sebagai input transaksi.','UNSPENT TRANSACTION OUTPUT')}
+  <div class="g3"><div class="metric"><label>Unspent</label><strong>${state.utxos.filter(u=>u.status==='unspent').length}</strong></div><div class="metric"><label>Reserved</label><strong>${state.utxos.filter(u=>u.status==='reserved').length}</strong></div><div class="metric"><label>Spent</label><strong>${state.utxos.filter(u=>u.status==='spent').length}</strong></div></div>
+  <section class="panel"><h3>OUTPUT LEDGER</h3>${rows?table(['UTXO ID','OWNER','VALUE BTC','STATE','ORIGIN'],rows):empty('UTXO belum tersedia. Buat wallet terlebih dahulu.')}</section>`;
+}
+
+function builderPage(){
+  const opts=state.wallets.map(w=>`<option value="${esc(w.id)}">${esc(w.name)} · ${fmt(balance(w.id,['unspent']))} BTC</option>`).join('');
+  return `${pageHead('Transaction Workbench','Seleksi input UTXO, hitung SHA-256 TXID & tanda tangan simulasi, lalu lihat paket mengalir hidup.','TRANSACTION CONSTRUCTION')}
+  <div class="g2">
+    <section class="panel">
+      <h3>TRANSACTION PARAMETERS</h3>
+      <div class="field"><label>SENDER WALLET</label><select id="sender">${opts||'<option value="">Buat wallet dulu</option>'}</select></div>
+      <div class="field"><label>RECIPIENT WALLET</label><select id="recipient">${opts||'<option value="">Buat wallet dulu</option>'}</select></div>
+      <div class="field"><label>AMOUNT (BTC)</label><input id="txAmount" type="number" min="0.00000001" step="0.00000001" placeholder="0.25000000"></div>
+      <div class="field"><label>FEE RATE (SAT/VB)</label><input id="feeRate" type="number" min="1" max="1000" value="${state.settings.feeRate||2}"></div>
+      <div class="btns"><button class="btn primary" id="previewTx">PREVIEW &amp; HASH TX</button><button class="btn orange" id="submitTx" disabled>SIGN &amp; BROADCAST</button></div>
+      <div class="terminal" id="txPreview" style="margin-top:10px">Menunggu parameter transaksi...</div>
+    </section>
+    <section class="panel">
+      <h3>LIVE PACKET FLOW &amp; RATIO</h3>
+      <div class="visualstage"><canvas id="txCanvas"></canvas><div class="stagecaption">LIVE PACKET: INPUT UTXO → SHA-256 ENGINE → OUTPUT / CHANGE / FEE</div></div>
+      <div id="txRatio" class="bar-split" title="Komposisi output penerima vs change vs fee"><i id="rRec" style="width:0%;background:var(--g)"></i><i id="rChg" style="width:0%;background:var(--c)"></i><i id="rFee" style="width:0%;background:var(--o)"></i></div>
+      <div id="txBreakdown" class="tiny muted" style="margin-top:8px">Aliran paket transaksi akan aktif segera setelah preview dihitung.</div>
+    </section>
+  </div>`;
+}
+
+function mempoolPage(){
+  const rows=[...state.mempool].sort((a,b)=>b.feeRate-a.feeRate).map((t,i)=>`<tr><td>#${i+1}</td><td class="mono hash">${esc(short(t.txid,12,8))}</td><td>${fmt(t.amount)}</td><td>${Number(t.feeRate).toFixed(1)} sat/vB</td><td>${t.inputs.length}</td><td>${badge(t.status)}</td></tr>`).join('');
+  return `${pageHead('Mempool Observatory','Prioritas antrean berdasarkan fee rate tertinggi dengan simulasi relay P2P multi-hop nyata.','UNCONFIRMED TRANSACTIONS')}
+  <div class="g2">
+    <section class="panel">
+      <h3>MULTI-HOP GOSSIP RELAY</h3>
+      <div class="visualstage"><canvas id="poolCanvas"></canvas><div class="stagecaption">WAVE RELAY: ORIGIN → N1/N2 → N3/N4/N5 (6 LOCAL NODES)</div></div>
+      <div class="btns"><button class="btn primary" id="propagate">⚡ BROADCAST GOSSIP WAVE</button></div>
+    </section>
+    <section class="panel">
+      <h3>POOL STATISTICS</h3>
+      <div class="g2">
+        <div><div class="eyetag">PENDING COUNT</div><strong style="font-size:28px;color:var(--g);font-family:var(--mono)">${state.mempool.length}</strong></div>
+        <div><div class="eyetag">TOTAL FEES</div><strong style="font-size:20px;color:var(--o);font-family:var(--mono)">${fmt(state.mempool.reduce((a,t)=>a+t.fee,0))}</strong></div>
+      </div>
+      <div class="terminal stream" id="poolLog" style="margin-top:12px">Siap menyebarkan event gossip ke 6 node simulasi lokal...</div>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:12px"><h3>UNCONFIRMED QUEUE (SORTED BY FEE RATE)</h3>${rows?table(['PRIORITY','TXID (SHA-256)','AMOUNT BTC','FEE RATE','INPUTS','STATUS'],rows):empty('Mempool kosong. Buat transaksi atau jalankan ⚡ Demo Skenario.')}</section>`;
+}
+
+function miningPage(){
+  return `${pageHead('Proof-of-Work Engine','Tonton pencarian nonce, live SHA-256 stream, hashrate (H/s), dan grafik entropi hash real-time.','REAL SHA-256 MINING')}
+  <div class="g2">
+    <section class="panel">
+      <h3>MINING CONFIGURATION</h3>
+      <div class="field"><label>MAX TRANSACTIONS PER BLOCK</label><input id="capacity" type="number" min="1" max="100" value="${state.settings.capacity||10}"></div>
+      <div class="field"><label>DIFFICULTY — LEADING ZERO HEX</label><select id="difficulty">${[1,2,3,4].map(n=>`<option value="${n}" ${Number(state.settings.difficulty)===n?'selected':''}>${n} zero${n>1?'s':''} · ${'0'.repeat(n)}…</option>`).join('')}</select></div>
+      <div class="btns"><button class="btn primary" id="startMining" ${state.mempool.length?'':'disabled'}>⚒ START LIVE MINING</button><button class="btn danger" id="stopMining" disabled>STOP</button></div>
+      <div class="progressline"><span id="mineStatus">STANDBY</span><span id="nonceCount">0 NONCE · 0 H/s</span></div>
+      <div class="bar"><i id="mineBar"></i></div>
+      <div class="tiny muted" id="mineTime" style="margin-top:6px">Menunggu proses mining.</div>
+      <div class="terminal stream" id="mineStream" style="margin-top:10px">Stream kandidat hash SHA-256 akan muncul di sini saat mining berjalan...</div>
+    </section>
+    <section class="panel">
+      <h3>HASH ENTROPY OSCILLOSCOPE</h3>
+      <div class="visualstage"><canvas id="mineCanvas"></canvas><div class="stagecaption">REAL-TIME SHA-256 HEX SPECTRUM &amp; TARGET CHECK</div></div>
+      <div class="terminal" id="mineOutput" style="margin-top:10px">Mining engine standby. Pastikan mempool berisi minimal 1 transaksi pending.</div>
+    </section>
+  </div>
+  <p class="tiny muted" style="margin:10px 2px">Proof-of-work ini menjalankan <b>Web Crypto SHA-256 asli</b> atas header edukasi dengan target awalan nol heksadesimal (1–4 nol agar nyaman di browser). Bukan difficulty adjustment atau konsensus Bitcoin mainnet.</p>`;
+}
+
+function chainPage(){
+  const blocks=state.blocks.slice().reverse().map(b=>`<tr><td>#${b.height}</td><td class="mono hash">${esc(short(b.hash,14,10))}</td><td class="mono">${esc(short(b.prevHash,10,6))}</td><td>${(b.txids||[]).length}</td><td>${b.nonce}</td><td><button class="btn" data-block="${b.height}">INSPECT &amp; MERKLE</button></td></tr>`).join('');
+  return `${pageHead('Blockchain Observatory','Inspeksi blok lengkap beserta visualisasi pohon hash Merkle asli hasil recomputasi SHA-256.','IMMUTABLE LEDGER MODEL')}
+  <section class="panel"><h3>CHAIN TIMELINE</h3><div class="blockviz">${state.blocks.length?state.blocks.map((b,i)=>`<div class="blockcard ${i===0?'genesis':''}"><strong>HEIGHT ${b.height}</strong><small>${esc(short(b.hash,8,6))}</small><small>${(b.txids||[]).length} TX · N:${b.nonce}</small></div>${i<state.blocks.length-1?'<span class="arrow">→</span>':''}`).join(''):empty('Belum ada blok yang ditambang.')}</div></section>
+  <section class="panel" style="margin-top:12px"><h3>BLOCK INDEX</h3>${blocks?table(['HEIGHT','BLOCK HASH','PREVIOUS HASH','TX COUNT','NONCE','ACTION'],blocks):empty('Block index kosong.')}</section>
+  <div id="blockDetail"></div>`;
+}
+
+function analyzerPage(){
+  return `${pageHead('Transaction Forensics','Cari transaksi berdasarkan ID internal (TX-000001) atau TXID SHA-256 simulasi.','TRANSACTION INSPECTION')}
+  <section class="panel">
+    <h3>LOOKUP TRANSACTION</h3>
+    <div class="field"><label>TRANSACTION ID / TXID</label><input id="lookupTx" placeholder="TX-000001 atau hash SHA-256…"></div>
+    <button class="btn primary" id="analyzeTx">ANALYZE</button>
+    <div id="txAnalysis" style="margin-top:12px">${empty('Masukkan ID transaksi untuk memulai analisis.')}</div>
+  </section>`;
+}
+
+function securityPage(){
+  return `${pageHead('Security & Tamper Lab','Audit kriptografi penuh plus uji manipulasi 1-bit untuk membuktikan bagaimana SHA-256 mendeteksi pemalsuan blok.','VERIFY EVERYTHING')}
+  <div class="g2">
+    <section class="panel">
+      <h3>INTEGRITY SCAN &amp; TAMPER TEST</h3>
+      <p class="tiny muted"><b>Full Audit</b> menghitung ulang seluruh hash &amp; Merkle root asli. <b>Simulate 1-Bit Tamper</b> mengubah salinan memori blok pertama (tidak merusak state asli!) agar kamu melihat sendiri bagaimana seluruh rantai hash langsung gagal validasi.</p>
+      <div class="btns">
+        <button class="btn primary" id="runAudit">RUN FULL AUDIT</button>
+        <button class="btn danger" id="runTamper" ${state.blocks.length?'':'disabled'}>⚡ SIMULATE 1-BIT TAMPER</button>
+      </div>
+      <div class="terminal stream" id="auditOutput" style="margin-top:12px">Ready. Belum ada audit pada sesi ini.</div>
+    </section>
+    <section class="panel">
+      <h3>SECURITY CHECKLIST</h3>
+      <div class="steps">${['UTXO ID uniqueness','UTXO owner & status','Transaction value conservation','Double-spend detection','Mempool consistency','Block header SHA-256 recompute','Merkle root SHA-256 recompute','Previous-hash continuity','Confirmed TX membership'].map((x,i)=>`<div class="step"><div class="stepnum">${i+1}</div><div><b>${x}</b><p>Verifikasi otomatis oleh engine audit.</p></div></div>`).join('')}</div>
+    </section>
+  </div>`;
+}
+
+function networkPage(){
+  return `${pageHead('Network Topology','Visualisasi propagasi gossip P2P multi-hop secara langsung dengan catatan latensi per node.','PEER-TO-PEER MESH')}
+  <div class="g2">
+    <section class="panel">
+      <h3>SIMULATED P2P MESH (6 NODES)</h3>
+      <div class="visualstage"><canvas id="networkCanvas"></canvas><div class="stagecaption">NO REAL PEER CONNECTIONS · LOCAL MULTI-HOP MESH</div></div>
+      <div class="btns">
+        <button class="btn primary" id="networkRun">⚡ RUN TX GOSSIP</button>
+        <button class="btn orange" id="networkBlock">⚡ RUN BLOCK RELAY</button>
+        <button class="btn" id="networkReset">RESET</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h3>NODE EVENT STREAM</h3>
+      <div class="terminal stream" id="networkLog">NODE-00 [ORIGIN] ONLINE · 0 ms
+NODE-01 [PEER]   ONLINE · LOCAL
+NODE-02 [PEER]   ONLINE · LOCAL
+NODE-03 [PEER]   ONLINE · LOCAL
+NODE-04 [PEER]   ONLINE · LOCAL
+NODE-05 [PEER]   ONLINE · LOCAL
+AWAITING GOSSIP EVENT...</div>
+    </section>
+  </div>`;
+}
+
+function historyPage(){
+  const rows=state.history.map(x=>`<tr><td>${new Date(x.time).toLocaleString('id-ID')}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td></tr>`).join('');
+  return `${pageHead('Activity & Data Center','Riwayat operasi, ekspor JSON/CSV, restore, dan manajemen state lokal.','PERSISTENCE / ARCHIVE')}
+  <div class="g2">
+    <section class="panel">
+      <h3>FULL STATE BACKUP</h3>
+      <div class="btns"><button class="btn primary" id="exportBackup">EXPORT JSON BACKUP</button><button class="btn" id="exportHistory">EXPORT CSV</button></div>
+      <div class="field"><label>RESTORE BACKUP JSON</label><input id="restoreFile" type="file" accept="application/json,.json"></div>
+      <div class="tiny muted" id="backupStatus">Restore akan mengganti seluruh state lokal setelah konfirmasi.</div>
+    </section>
+    <section class="panel">
+      <h3>DATA CONTROLS</h3>
+      <div class="btns"><button class="btn orange" id="exportRaw">EXPORT RAW STATE</button><button class="btn danger" id="resetAll">RESET LABORATORY</button></div>
+      <div class="terminal" style="margin-top:12px">STORAGE KEY: ${KEY}
+SCHEMA: 7.0
+CRYPTO: Web Crypto SHA-256</div>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:12px"><div class="split"><h3>EVENT LEDGER (${state.history.length})</h3><button class="btn danger" id="clearHistory">CLEAR HISTORY</button></div>${rows?table(['TIMESTAMP','EVENT','DETAIL'],rows):empty('Belum ada catatan aktivitas.')}</section>`;
+}
+
+/* ==================== BINDINGS ==================== */
+function bindPage(){
+  $$('[data-go]').forEach(b=>b.onclick=()=>openPage(b.dataset.go));
+  $$('[data-guide]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.guide);if(!state.guideDone.includes(i)){state.guideDone.push(i);save();log('GUIDE_STEP',guideItems[i][0]+' opened')}openPage(guideItems[i][2])});
+  $$('[data-action="resetGuide"]').forEach(b=>b.onclick=()=>{state.guideDone=[];save();render()});
+  if($('#quickDemo'))$('#quickDemo').onclick=runQuickDemo;
+  if($('#createWallet'))$('#createWallet').onclick=async()=>{
+    const name=$('#walletName').value.trim()||`Wallet ${state.counters.wallet+1}`,amount=Number($('#initialBalance').value);
+    if(!Number.isFinite(amount)||amount<0||amount>21000000){toast('Nominal awal tidak valid.');return}
+    const seed=randomHex(32);
+    const pubkey=await sha256('MASFERD_PUB:'+seed);
+    state.counters.wallet++;
+    const id=uid('WALLET',state.counters.wallet),address='mfsim1'+pubkey.slice(0,38);
+    state.wallets.push({id,name,address,pubkey,createdAt:new Date().toISOString()});
+    if(amount>0){state.counters.utxo++;state.utxos.push({id:uid('UTXO',state.counters.utxo),owner:id,value:amount,status:'unspent',createdBy:'GENESIS ALLOCATION',createdAt:new Date().toISOString()})}
+    log('WALLET_CREATED',`${name} · ${fmt(amount)} BTC · FP ${pubkey.slice(0,10)}…`);
+    toast('Wallet SHA-256 berhasil dibuat.');render();
+  };
+  if($('#previewTx'))$('#previewTx').onclick=previewTransaction;
+  if($('#submitTx'))$('#submitTx').onclick=createTransaction;
+  if($('#startMining'))$('#startMining').onclick=startMining;
+  if($('#stopMining'))$('#stopMining').onclick=()=>{mining=false;toast('Mining dihentikan.')};
+  if($('#propagate'))$('#propagate').onclick=()=>{runGossipWave($('#poolCanvas'),$('#poolLog'),'TX');toast('Gossip wave 6-node berjalan!')};
+  if($('#runAudit'))$('#runAudit').onclick=runAudit;
+  if($('#runTamper'))$('#runTamper').onclick=runTamperTest;
+  if($('#analyzeTx'))$('#analyzeTx').onclick=analyzeTransaction;
+  $$('[data-block]').forEach(b=>b.onclick=()=>inspectBlock(Number(b.dataset.block)));
+  $$('[data-detail-wallet]').forEach(b=>b.onclick=()=>{
+    const w=wallet(b.dataset.detailWallet);if(!w)return;
+    showModal(`<h3>${esc(w.name)}</h3><p class="tiny muted">SIMULATED ADDRESS</p><p class="mono">${esc(w.address)}</p><p class="tiny muted">SHA-256 PUBKEY FINGERPRINT</p><p class="mono hash">${esc(w.pubkey||'Legacy V6 wallet')}</p><p>Total: <b>${fmt(balance(w.id))} BTC</b> · Available: <b>${fmt(balance(w.id,['unspent']))} BTC</b></p><button class="btn" data-close>CLOSE</button>`);
+  });
+  if($('#networkRun'))$('#networkRun').onclick=()=>runGossipWave($('#networkCanvas'),$('#networkLog'),'TX');
+  if($('#networkBlock'))$('#networkBlock').onclick=()=>runGossipWave($('#networkCanvas'),$('#networkLog'),'BLOCK');
+  if($('#networkReset'))$('#networkReset').onclick=()=>{stopCanvases();$('#networkLog').textContent='NODE-00 [ORIGIN] ONLINE · 0 ms\nNODE-01..05 ONLINE · LOCAL\nAWAITING GOSSIP EVENT...';drawNetwork($('#networkCanvas'))};
+  if($('#exportBackup'))$('#exportBackup').onclick=exportBackup;
+  if($('#exportRaw'))$('#exportRaw').onclick=exportBackup;
+  if($('#exportHistory'))$('#exportHistory').onclick=exportCSV;
+  if($('#restoreFile'))$('#restoreFile').onchange=restoreBackup;
+  if($('#resetAll'))$('#resetAll').onclick=resetLab;
+  if($('#clearHistory'))$('#clearHistory').onclick=()=>askConfirm('Hapus seluruh activity history?',()=>{state.history=[];save();render()});
+  if($('#txCanvas'))startTxFlowLoop($('#txCanvas'),lastTxPlan||{inputs:0,amount:0,fee:0,change:0});
+  if($('#poolCanvas'))drawNetwork($('#poolCanvas'));
+  if($('#networkCanvas'))drawNetwork($('#networkCanvas'));
+  if($('#mineCanvas'))drawMining($('#mineCanvas'),0,'0'.repeat(Number(state.settings.difficulty||2)),lastHashSample,0);
+}
+
+/* ==================== 1-CLICK LIVE DEMO SCENARIO ==================== */
+async function runQuickDemo(){
+  const btn=$('#quickDemo');if(btn){btn.disabled=true;btn.textContent='MENYIAPKAN DEMO...'}
+  try{
+    const mkW=async(name,amt)=>{
+      const pubkey=await sha256('DEMO:'+name+':'+randomHex(16));
+      state.counters.wallet++;
+      const id=uid('WALLET',state.counters.wallet);
+      const w={id,name,address:'mfsim1'+pubkey.slice(0,38),pubkey,createdAt:new Date().toISOString()};
+      state.wallets.push(w);
+      state.counters.utxo++;
+      state.utxos.push({id:uid('UTXO',state.counters.utxo),owner:id,value:amt,status:'unspent',createdBy:'GENESIS ALLOCATION',createdAt:new Date().toISOString()});
+      return w;
+    };
+    const alice=await mkW('Alice Vault',2.5),bob=await mkW('Bob Node',0.8);
+    const makeTx=async(from,to,amt,rate)=>{
+      const u=state.utxos.find(x=>x.owner===from.id&&x.status==='unspent');if(!u)return;
+      const fee=rate*150/1e8;if(u.value<amt+fee)return;
+      const change=u.value-amt-fee;u.status='reserved';
+      state.counters.tx++;const id=uid('TX',state.counters.tx);
+      const txid=await sha256(`${id}|${from.address}|${to.address}|${amt}|${fee}|${Date.now()}`);
+      const outputs=[{owner:to.id,value:amt}];if(change>1e-8)outputs.push({owner:from.id,value:change});
+      const tx={id,txid,from:from.id,to:to.id,inputs:[u.id],outputs,amount:amt,fee,feeRate:rate,inputTotal:u.value,change,status:'pending',createdAt:new Date().toISOString(),vsize:150};
+      state.transactions.push(tx);state.mempool.push(tx);
+    };
+    await makeTx(alice,bob,0.45,4);
+    await makeTx(bob,alice,0.12,2);
+    log('DEMO_SEEDED','Alice & Bob + 2 live SHA-256 TX masuk mempool');
+    toast('Demo siap! 2 TX menunggu di Mempool — langsung mulai Mining.');
+    openPage('mining');
+  }finally{if(btn){btn.disabled=false;btn.textContent='⚡ DEMO SKENARIO'}}
+}
+
+/* ==================== TX BUILDER + LIVE SHA-256 DIGEST ==================== */
+async function previewTransaction(){
+  const sender=$('#sender').value,recipient=$('#recipient').value,amount=Number($('#txAmount').value),rate=Number($('#feeRate').value);
+  if(!wallet(sender)||!wallet(recipient)||sender===recipient){toast('Pilih dua wallet yang berbeda.');return}
+  if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(rate)||rate<1||rate>1000){toast('Nominal atau fee rate tidak valid.');return}
+  const selected=state.utxos.filter(u=>u.owner===sender&&u.status==='unspent').sort((a,b)=>b.value-a.value),fee=rate*150/1e8,inputs=[];let sum=0;
+  for(const u of selected){inputs.push(u);sum+=u.value;if(sum>=amount+fee)break}
+  const p=$('#txPreview'),btn=$('#submitTx');
+  if(sum<amount+fee){p.textContent=`INSUFFICIENT FUNDS\nAvailable: ${fmt(balance(sender,['unspent']))} BTC\nRequired:  ${fmt(amount+fee)} BTC`;btn.disabled=true;return}
+  const change=Math.max(0,sum-amount-fee);
+  const payloadStr=`${sender}|${recipient}|${inputs.map(x=>x.id).join(',')}|${amount.toFixed(8)}|${fee.toFixed(8)}|${change.toFixed(8)}`;
+  const digest=await sha256(payloadStr);
+  const sig=await sha256('SIM_SIG:'+(wallet(sender).pubkey||sender)+':'+digest);
+  liveTxDigest=digest;
+  p.textContent=`INPUT SELECTION (${inputs.length} UTXO)\n${inputs.map(x=>x.id+'  '+fmt(x.value)).join('\n')}\n────────────────────────\nTOTAL INPUT   ${fmt(sum)} BTC\nRECIPIENT     ${fmt(amount)} BTC\nMINER FEE     ${fmt(fee)} BTC (${rate} sat/vB)\nCHANGE        ${fmt(change)} BTC\nTXID SHA-256  ${digest}\nSIM SIGNATURE ${sig.slice(0,32)}…\nSTATUS        READY TO BROADCAST`;
+  const totalOut=amount+change+fee;
+  if($('#rRec'))$('#rRec').style.width=(amount/totalOut*100).toFixed(1)+'%';
+  if($('#rChg'))$('#rChg').style.width=(change/totalOut*100).toFixed(1)+'%';
+  if($('#rFee'))$('#rFee').style.width=Math.max(1.5,fee/totalOut*100).toFixed(1)+'%';
+  $('#txBreakdown').innerHTML=`<b style="color:var(--g)">Penerima ${(amount/totalOut*100).toFixed(1)}%</b> · <b style="color:var(--c)">Change ${(change/totalOut*100).toFixed(1)}%</b> · <b style="color:var(--o)">Fee ${(fee/totalOut*100).toFixed(2)}%</b>`;
+  lastTxPlan={sender,recipient,amount,rate,fee,change,inputs:inputs.map(x=>x.id),sum,digest};
+  btn.disabled=false;btn.dataset.plan=JSON.stringify(lastTxPlan);
+  startTxFlowLoop($('#txCanvas'),lastTxPlan);
+}
+function createTransaction(){
+  const btn=$('#submitTx');let plan;try{plan=JSON.parse(btn.dataset.plan||'null')}catch{}
+  if(!plan)return;
+  const inputs=plan.inputs.map(id=>state.utxos.find(u=>u.id===id));
+  if(inputs.some(u=>!u||u.status!=='unspent')){toast('UTXO berubah. Preview ulang.');btn.disabled=true;return}
+  const sum=inputs.reduce((a,u)=>a+u.value,0);
+  if(Math.abs(sum-plan.amount-plan.fee-plan.change)>1e-8){toast('Accounting tidak seimbang.');return}
+  for(const u of inputs)u.status='reserved';
+  state.counters.tx++;
+  const id=uid('TX',state.counters.tx),txid=plan.digest||liveTxDigest||randomHex(32);
+  const outputs=[{owner:plan.recipient,value:plan.amount}];if(plan.change>1e-8)outputs.push({owner:plan.sender,value:plan.change});
+  const tx={id,txid,from:plan.sender,to:plan.recipient,inputs:plan.inputs,outputs,amount:plan.amount,fee:plan.fee,feeRate:plan.rate,inputTotal:sum,change:plan.change,status:'pending',createdAt:new Date().toISOString(),vsize:150};
+  state.transactions.push(tx);state.mempool.push(tx);state.settings.feeRate=plan.rate;
+  log('TX_BROADCAST',`${id} · ${fmt(plan.amount)} BTC · TXID ${txid.slice(0,12)}…`);
+  toast('Transaksi ditandatangani & masuk mempool!');render();
+}
+
+/* ==================== VALIDATION & SETTLEMENT ==================== */
+function validatePending(txs){
+  const errors=[],seen=new Set();
+  for(const tx of txs){
+    if(tx.status!=='pending')errors.push(`${tx.id}: status bukan pending`);
+    if(!Array.isArray(tx.inputs)||!tx.inputs.length)errors.push(`${tx.id}: input kosong`);
+    for(const id of tx.inputs){
+      if(seen.has(id))errors.push(`Double spend input ${id}`);seen.add(id);
+      const u=state.utxos.find(x=>x.id===id);if(!u||u.status!=='reserved')errors.push(`${tx.id}: input ${id} tidak reserved`);
+    }
+    const out=(tx.outputs||[]).reduce((a,o)=>a+Number(o.value||0),0);
+    if(Math.abs(Number(tx.inputTotal)-out-Number(tx.fee))>1e-8)errors.push(`${tx.id}: accounting mismatch`);
+  }
+  return errors;
+}
+function prepareSettlement(txs){
+  const inputs=new Set(),outputs=[];
+  for(const tx of txs){
+    for(const id of tx.inputs){
+      const u=state.utxos.find(x=>x.id===id);
+      if(!u||u.status!=='reserved'||inputs.has(id))return{ok:false,error:'Input berubah atau konflik double-spend.'};
+      inputs.add(id);
+    }
+    const total=tx.outputs.reduce((a,o)=>a+Number(o.value),0);
+    if(Math.abs(tx.inputTotal-total-tx.fee)>1e-8)return{ok:false,error:'Nilai input/output/fee tidak seimbang.'};
+    for(const [i,o] of tx.outputs.entries()){
+      if(!wallet(o.owner)||!Number.isFinite(o.value)||o.value<=0)return{ok:false,error:'Output tidak valid.'};
+      outputs.push({id:uid('UTXO',state.counters.utxo+outputs.length+1),owner:o.owner,value:o.value,status:'unspent',createdBy:tx.id,outputIndex:i,createdAt:new Date().toISOString()});
+    }
+  }
+  return{ok:true,inputs:[...inputs],outputs,txids:txs.map(t=>t.id)};
+}
+function commitSettlement(plan){
+  for(const id of plan.inputs){const u=state.utxos.find(x=>x.id===id);u.status='spent'}
+  for(const u of plan.outputs){state.counters.utxo++;state.utxos.push(u)}
+  const set=new Set(plan.txids);
+  for(const id of set){const tx=state.transactions.find(t=>t.id===id);tx.status='confirmed';tx.confirmedAt=new Date().toISOString()}
+  state.mempool=state.mempool.filter(t=>!set.has(t.id));
+}
+
+/* ==================== LIVE PROOF-OF-WORK ENGINE ==================== */
+async function startMining(){
+  if(mining||!state.mempool.length)return;
+  const cap=Math.max(1,Math.min(100,Number($('#capacity').value)||10));
+  const difficulty=Math.max(1,Math.min(4,Number($('#difficulty').value)||2));
+  state.settings={...state.settings,capacity:cap,difficulty};
+  const selected=[...state.mempool].sort((a,b)=>b.feeRate-a.feeRate).slice(0,cap);
+  const errors=validatePending(selected);
+  if(errors.length){toast('Mining dibatalkan: '+errors[0]);return}
+  mining=true;$('#startMining').disabled=true;$('#stopMining').disabled=false;
+  $('#mineStatus').textContent='HASHING…';$('#mineOutput').textContent='Menyusun candidate block & Merkle Root…';
+  const streamEl=$('#mineStream');streamEl.textContent='';
+  const start=performance.now();let nonce=0,found=null;
+  bestHash='f'.repeat(64);bestZeros=0;
+  const prev=state.blocks.at(-1)?.hash||'0'.repeat(64);
+  const txids=selected.map(t=>t.txid),root=await merkleRoot(txids);
+  const height=state.blocks.length,timestamp=new Date().toISOString(),target='0'.repeat(difficulty),max=500000;
+  const streamLines=[];
+  try{
+    while(mining&&nonce<max){
+      const chunk=difficulty>=4?220:difficulty===3?140:60;
+      const limit=Math.min(nonce+chunk,max);
+      let sample='';
+      for(;nonce<limit;nonce++){
+        const candidate={height,prevHash:prev,merkleRoot:root,timestamp,nonce};
+        const hash=await headerHash(candidate);
+        sample=hash;
+        const z=countLeadingZeros(hash);
+        if(z>bestZeros||(z===bestZeros&&hash<bestHash)){bestZeros=z;bestHash=hash}
+        if(hash.startsWith(target)){found={...candidate,hash};break}
+      }
+      if(!mining||page!=='mining')break;
+      lastHashSample=sample;
+      const elapsed=(performance.now()-start)/1000;
+      const rate=elapsed>0?Math.round(nonce/elapsed):0;
+      const nc=$('#nonceCount'),mt=$('#mineTime'),mb=$('#mineBar'),mc=$('#mineCanvas');
+      if(nc)nc.textContent=`${nonce.toLocaleString('id-ID')} NONCE · ${rate.toLocaleString('id-ID')} H/s`;
+      if(mt)mt.textContent=`${elapsed.toFixed(2)} s · Best: ${bestZeros} zero(s) (${bestHash.slice(0,12)}…)`;
+      if(mb)mb.style.width=found?'100%':Math.min(98,(nonce/max)*100)+'%';
+      streamLines.unshift(`[#${nonce}] ${sample.slice(0,44)}… ${found?'✓ MATCH':'✕'}`);
+      if(streamLines.length>14)streamLines.pop();
+      if(streamEl)streamEl.textContent=streamLines.join('\n');
+      if(mc)drawMining(mc,nonce,target,sample,found?1:0);
+      if(found)break;
+      await new Promise(r=>setTimeout(r,12));
+    }
+    if(!mining)return;
+    if(!found)throw Error('Batas nonce tercapai. Turunkan difficulty.');
+    const plan=prepareSettlement(selected);if(!plan.ok)throw Error(plan.error);
+    commitSettlement(plan);
+    const block={...found,difficulty,txids,transactions:selected.map(t=>t.id),fees:selected.reduce((a,t)=>a+t.fee,0),timestamp};
+    state.blocks.push(block);state.counters.block=state.blocks.length;
+    log('BLOCK_MINED',`Block #${height} · ${selected.length} tx · nonce ${nonce} · ${found.hash.slice(0,12)}…`);
+    save();
+    const ms=$('#mineStatus'),mo=$('#mineOutput');
+    if(ms)ms.textContent='BLOCK ACCEPTED ✓';
+    if(mo)mo.textContent=`BLOCK #${height} MINED!\nNONCE        ${nonce.toLocaleString('id-ID')}\nHASH         ${found.hash}\nMERKLE ROOT  ${root}\nTRANSACTIONS ${selected.length}\nTOTAL FEES   ${fmt(block.fees)} BTC\nELAPSED      ${((performance.now()-start)/1000).toFixed(2)} s`;
+    toast(`✓ Block #${height} ditemukan (nonce ${nonce})!`);
+    renderMetrics();
+  }catch(e){
+    const ms=$('#mineStatus'),mo=$('#mineOutput');
+    if(ms)ms.textContent='ERROR';if(mo)mo.textContent='MINING ERROR\n'+e.message;toast(e.message);
+  }finally{
+    mining=false;
+    if($('#stopMining'))$('#stopMining').disabled=true;
+    if($('#startMining'))$('#startMining').disabled=state.mempool.length===0;
+  }
+}
+
+/* ==================== SECURITY AUDIT & 1-BIT TAMPER DEMO ==================== */
+async function runAudit(){
+  const out=$('#auditOutput');out.textContent='AUDIT RUNNING...\n';
+  const issues=[];let checks=0;const check=(ok,msg)=>{checks++;if(!ok)issues.push(msg)};
+  const ids=new Set();
+  for(const u of state.utxos){check(!ids.has(u.id),'Duplicate UTXO: '+u.id);ids.add(u.id);check(!!wallet(u.owner),'Unknown owner: '+u.id);check(['unspent','reserved','spent'].includes(u.status),'Invalid status: '+u.id);check(Number.isFinite(Number(u.value))&&u.value>0,'Invalid value: '+u.id)}
+  const spent=new Set();
+  for(const tx of state.transactions){
+    const outputs=(tx.outputs||[]).reduce((a,o)=>a+Number(o.value||0),0);
+    check(Math.abs(Number(tx.inputTotal)-outputs-Number(tx.fee))<1e-8,'Accounting mismatch: '+tx.id);
+    for(const id of tx.inputs||[]){check(!spent.has(id),'Double-spend: '+id);spent.add(id);const u=state.utxos.find(x=>x.id===id);check(!!u,'Missing input: '+id);if(u)check(tx.status==='pending'?u.status==='reserved':u.status==='spent','State mismatch: '+tx.id)}
+  }
+  for(const tx of state.mempool){check(tx.status==='pending','Mempool status: '+tx.id);check(state.transactions.some(t=>t.id===tx.id),'Mempool registry: '+tx.id)}
+  for(let i=0;i<state.blocks.length;i++){
+    const b=state.blocks[i];
+    check(Number(b.height)===i,'Height mismatch: '+b.height);
+    check(b.prevHash===(i?state.blocks[i-1].hash:'0'.repeat(64)),'PrevHash broken: #'+b.height);
+    const h=await headerHash(b);check(h===b.hash,'Block hash mismatch: #'+b.height);
+    const mr=await merkleRoot(b.txids||[]);check(mr===b.merkleRoot,'Merkle mismatch: #'+b.height);
+    check(String(b.hash).startsWith('0'.repeat(Number(b.difficulty)||1)),'PoW invalid: #'+b.height);
+  }
+  out.style.color=issues.length?'var(--red)':'var(--g)';
+  out.textContent=`AUDIT COMPLETE\nCHECKS EXECUTED: ${checks}\nISSUES FOUND:    ${issues.length}\nRESULT:          ${issues.length?'REVIEW REQUIRED':'ALL CHECKS PASSED ✓'}\n\n`+(issues.length?issues.map((x,i)=>`${i+1}. ${x}`).join('\n'):'Seluruh UTXO, transaksi, Merkle root & rantai hash konsisten.');
+  log('SECURITY_AUDIT',`${checks} checks · ${issues.length} issues`);
+}
+
+async function runTamperTest(){
+  if(!state.blocks.length){toast('Tambang minimal 1 blok dulu.');return}
+  const out=$('#auditOutput');
+  const orig=state.blocks[0];
+  const fake={...orig,nonce:orig.nonce+1};
+  const fakeHash=await headerHash(fake);
+  const brokenDownstream=state.blocks.length>1?`DAN Block #1 (${state.blocks[1].prevHash.slice(0,14)}…) LANGSUNG TERPUTUS karena prevHash tidak lagi cocok!`:'Blok di atasnya juga akan otomatis putus jika sudah ditambang.';
+  out.style.color='var(--o)';
+  out.textContent=`⚡ SIMULASI SERANGAN 1-BIT (HANYA DI MEMORI — STATE ASLI AMAN)\n\nTarget: Block #${orig.height}\nPerubahan: nonce ${orig.nonce} → ${fake.nonce} (+1)\n\nORIGINAL HASH : ${orig.hash}\nTAMPERED HASH : ${fakeHash}\n\nHASIL: ✕ REJECTED — AVALANCHE EFFECT!\nMengubah 1 angka saja menghasilkan hash yang 100% berbeda dan gagal target PoW. ${brokenDownstream}`;
+  toast('Serangan 1-bit terdeteksi otomatis oleh SHA-256!');
+}
+
+/* ==================== BLOCK INSPECTOR + LIVE MERKLE TREE ==================== */
+async function inspectBlock(height){
+  const b=state.blocks.find(x=>x.height===height);if(!b)return;
+  const levels=await merkleLevels(b.txids||[]);
+  const treeHtml=levels.slice().reverse().map((lv,li)=>{
+    const isRoot=li===0;
+    return `<div class="merkle-lvl">${lv.map(h=>`<span class="mnode ${isRoot?'root':''}" title="${esc(h)}">${isRoot?'ROOT: ':'HASH: '}${esc(short(h,8,6))}</span>`).join('')}</div>`;
+  }).join('');
+  $('#blockDetail').innerHTML=`<section class="panel" style="margin-top:12px"><div class="split"><h3>BLOCK #${b.height} &amp; MERKLE TREE</h3><button class="btn" id="closeBlock">CLOSE</button></div><p class="tiny muted">Timestamp: ${esc(b.timestamp)} · Nonce: ${b.nonce} · Difficulty: ${b.difficulty}</p><p class="tiny">Hash</p><div class="mono hash">${esc(b.hash)}</div><p class="tiny">Previous hash</p><div class="mono hash">${esc(b.prevHash)}</div><p class="tiny" style="margin-top:10px"><b>MERKLE TREE (${levels.length} LEVEL, WEB CRYPTO SHA-256)</b></p><div class="merkle-tree">${treeHtml}</div><p class="tiny muted" style="margin-top:10px">TX IDs: ${b.transactions.map(esc).join(', ')||'—'}</p></section>`;
+  $('#closeBlock').onclick=()=>$('#blockDetail').innerHTML='';
+}
+
+function analyzeTransaction(){
+  const q=$('#lookupTx').value.trim().toLowerCase();
+  const tx=state.transactions.find(t=>t.id.toLowerCase()===q||t.txid.toLowerCase()===q);
+  $('#txAnalysis').innerHTML=tx?`<section class="panel"><div class="split"><h3>${esc(tx.id)}</h3>${badge(tx.status)}</div><p class="mono hash">TXID ${esc(tx.txid)}</p><div class="g3"><div><span class="tiny muted">AMOUNT</span><br><b>${fmt(tx.amount)} BTC</b></div><div><span class="tiny muted">FEE</span><br><b>${fmt(tx.fee)} BTC</b></div><div><span class="tiny muted">INPUT TOTAL</span><br><b>${fmt(tx.inputTotal)} BTC</b></div></div><p class="tiny">FROM: ${esc(wallet(tx.from)?.name||tx.from)}<br>TO: ${esc(wallet(tx.to)?.name||tx.to)}<br>INPUTS: ${tx.inputs.map(esc).join(', ')}<br>OUTPUTS: ${tx.outputs.map(o=>esc(wallet(o.owner)?.name||o.owner)+' '+fmt(o.value)).join(' · ')}</p></section>`:empty('Transaksi tidak ditemukan.');
+}
+
+/* ==================== BACKUP / RESTORE / RESET ==================== */
+function exportBackup(){const p={format:'MASFERDBITCOIN-V7-BACKUP',version:7,exportedAt:new Date().toISOString(),state};download('masferdbtc-simulasi-v7-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(p,null,2),'application/json');toast('Backup JSON diekspor.')}
+function exportCSV(){const rows=[['time','event','detail'],...state.history.map(x=>[x.time,x.type,x.detail])];download('masferdbtc-simulasi-activity.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');toast('Activity CSV diekspor.')}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+async function restoreBackup(ev){
+  const file=ev.target.files[0];if(!file)return;
+  try{const p=JSON.parse(await file.text());if(p.format!=='MASFERDBITCOIN-V7-BACKUP'||!validState(p.state))throw Error('Format backup tidak valid.');
+    askConfirm('Restore akan mengganti seluruh data simulasi saat ini. Lanjutkan?',()=>{state={...fresh(),...p.state,version:7,counters:{...fresh().counters,...p.state.counters},settings:{...fresh().settings,...p.state.settings}};save();log('BACKUP_RESTORED','Full backup restored');const bs=$('#backupStatus');if(bs)bs.textContent='Restore berhasil.';render();toast('Backup dipulihkan.')});
+  }catch(e){$('#backupStatus').textContent='Restore gagal: '+e.message;toast('Restore gagal')}finally{ev.target.value=''}
+}
+function resetLab(){askConfirm('Reset akan menghapus seluruh wallet, UTXO, transaksi, blok & riwayat lokal. Lanjutkan?',()=>{mining=false;state=fresh();save();log('LAB_RESET','Laboratory reset');toast('Laboratorium direset.');render()})}
+function closeModal(){const r=$('#modalRoot');if(r)r.innerHTML=''}
+function showModal(html){const r=$('#modalRoot');if(!r)return;r.innerHTML=`<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox">${html}</div></div>`;$('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal'))closeModal()});
+function askConfirm(msg,onYes){showModal(`<div class="row between" style="margin-bottom:10px"><h3>Konfirmasi</h3><button class="btn" data-close>✕</button></div><p style="margin:0 0 16px;color:var(--txt2)">${esc(msg)}</p><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn" data-close>Batal</button><button class="btn danger" id="cfmYes">Lanjutkan</button></div>`);const y=$('#cfmYes');if(y)y.onclick=()=>{$('#modalRoot').innerHTML='';onYes()}}
+
+/* ==================== LIVE ANIMATED CANVASES ==================== */
+function sizeCanvas(canvas){
+  const dpr=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth||500,h=canvas.clientHeight||228;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return{c,w,h};
+}
+
+function startTxFlowLoop(canvas,data){
+  if(txAnimRaf){cancelAnimationFrame(txAnimRaf);txAnimRaf=null}
+  let t=0;
+  function tick(){
+    if(!document.body.contains(canvas)){txAnimRaf=null;return}
+    const {c,w,h}=sizeCanvas(canvas),th=holo();
+    c.clearRect(0,0,w,h);
+    const nodes=[
+      {x:w*.15,y:h*.5,lbl:'INPUT UTXO',sub:data.inputs+' selected',col:th.c},
+      {x:w*.49,y:h*.5,lbl:'SHA-256 ENGINE',sub:'SIGN + VERIFY',col:th.main},
+      {x:w*.84,y:h*.28,lbl:'RECIPIENT',sub:data.amount?fmt(data.amount)+' BTC':'OUTPUT',col:th.main},
+      {x:w*.84,y:h*.72,lbl:'CHANGE / FEE',sub:data.fee?fmt(data.fee)+' fee':'WAITING',col:th.o}
+    ];
+    const edges=[[0,1,th.c],[1,2,th.main],[1,3,th.o]];
+    edges.forEach(([a,b,col],ei)=>{
+      c.strokeStyle=`rgba(${th.rgb},0.32)`;c.lineWidth=2;
+      c.beginPath();c.moveTo(nodes[a].x,nodes[a].y);c.lineTo(nodes[b].x,nodes[b].y);c.stroke();
+      const speed=data.inputs?0.022:0.008;
+      for(let k=0;k<(data.inputs?2:1);k++){
+        const p=((t*speed+ei*0.33+k*0.5)%1);
+        const px=nodes[a].x+(nodes[b].x-nodes[a].x)*p,py=nodes[a].y+(nodes[b].y-nodes[a].y)*p;
+        c.beginPath();c.arc(px,py,data.inputs?4.5:3,0,Math.PI*2);
+        c.fillStyle=col;c.fill();
+      }
+    });
+    nodes.forEach(n=>{
+      c.beginPath();c.arc(n.x,n.y,20,0,Math.PI*2);
+      c.fillStyle='rgba(3,10,14,0.92)';c.fill();
+      c.strokeStyle=n.col;c.lineWidth=2;c.stroke();
+      c.fillStyle=n.col;c.font='bold 9px monospace';c.textAlign='center';c.fillText(n.lbl,n.x,n.y+35);
+      c.fillStyle='#9fb8be';c.font='8px monospace';c.fillText(n.sub,n.x,n.y+47);
+    });
+    t++;txAnimRaf=requestAnimationFrame(tick);
+  }
+  txAnimRaf=requestAnimationFrame(tick);
+}
+
+function getMesh(w,h){
+  const pts=[
+    {x:w*.16,y:h*.50,name:'N0',role:'ORIGIN'},
+    {x:w*.40,y:h*.24,name:'N1',role:'RELAY'},
+    {x:w*.40,y:h*.76,name:'N2',role:'RELAY'},
+    {x:w*.67,y:h*.22,name:'N3',role:'MINER'},
+    {x:w*.67,y:h*.78,name:'N4',role:'PEER'},
+    {x:w*.86,y:h*.50,name:'N5',role:'ARCHIVE'}
+  ];
+  const edges=[[0,1],[0,2],[1,2],[1,3],[2,4],[1,4],[2,3],[3,5],[4,5]];
+  return{pts,edges};
+}
+
+function drawNetwork(canvas,reached=new Set([0]),packets=[],ringAlpha={}){
+  if(!canvas)return;
+  const {c,w,h}=sizeCanvas(canvas),th=holo(),{pts,edges}=getMesh(w,h);
+  c.clearRect(0,0,w,h);
+  edges.forEach(([a,b])=>{
+    c.strokeStyle=reached.has(a)&&reached.has(b)?`rgba(${th.rgb},0.48)`:`rgba(${th.rgb},0.18)`;
+    c.lineWidth=1.5;c.beginPath();c.moveTo(pts[a].x,pts[a].y);c.lineTo(pts[b].x,pts[b].y);c.stroke();
+  });
+  packets.forEach(pk=>{
+    const x=pts[pk.a].x+(pts[pk.b].x-pts[pk.a].x)*pk.p,y=pts[pk.a].y+(pts[pk.b].y-pts[pk.a].y)*pk.p;
+    c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle=pk.col;c.fill();
+  });
+  pts.forEach((n,i)=>{
+    if(ringAlpha[i]>0){
+      c.beginPath();c.arc(n.x,n.y,15+(1-ringAlpha[i])*24,0,Math.PI*2);
+      c.strokeStyle=`rgba(${th.rgb},${ringAlpha[i].toFixed(2)})`;c.lineWidth=2;c.stroke();
+    }
+    const lit=reached.has(i);
+    c.beginPath();c.arc(n.x,n.y,i===0?16:13,0,Math.PI*2);
+    c.fillStyle='rgba(3,10,14,0.95)';c.fill();
+    c.strokeStyle=i===0?th.o:(lit?th.main:'rgba(159,184,190,0.45)');c.lineWidth=2;c.stroke();
+    c.fillStyle=i===0?th.o:(lit?th.main:'#9fb8be');c.font='bold 9px monospace';c.textAlign='center';c.fillText(n.name,n.x,n.y+3);
+  });
+}
+
+function runGossipWave(canvas,logEl,kind='TX'){
+  if(!canvas)return;
+  if(netAnimRaf){cancelAnimationFrame(netAnimRaf);netAnimRaf=null}
+  const th=holo(),col=kind==='BLOCK'?th.o:th.main;
+  const hops=[[0,1],[0,2],[1,3],[2,4],[1,4],[2,3],[3,5],[4,5]];
+  const start=performance.now();
+  const reached=new Set([0]),logged=new Set([0]),ringAlpha={0:1};
+  if(logEl)logEl.textContent=`[0 ms] N0 ORIGIN broadcast ${kind} packet…`;
+  function frame(now){
+    const elapsed=now-start;
+    const packets=[];
+    hops.forEach(([a,b],i)=>{
+      const delay=Math.floor(i/2)*420+(i%2)*90;
+      const dur=480;
+      const p=(elapsed-delay)/dur;
+      if(p>=0&&p<=1)packets.push({a,b,p,col});
+      if(p>1&&!reached.has(b)){
+        reached.add(b);ringAlpha[b]=1;
+        if(logEl&&!logged.has(b)){
+          logged.add(b);
+          logEl.textContent+=`\n[${Math.round(elapsed)} ms] N${a} → N${b} ${kind} VERIFIED & RELAYED`;
+          logEl.scrollTop=logEl.scrollHeight;
+        }
+      }
+    });
+    Object.keys(ringAlpha).forEach(k=>{ringAlpha[k]=Math.max(0,ringAlpha[k]-0.028)});
+    drawNetwork(canvas,reached,packets,ringAlpha);
+    if(elapsed<2600)netAnimRaf=requestAnimationFrame(frame);
+    else{netAnimRaf=null;if(logEl)logEl.textContent+=`\n[DONE] 6/6 node lokal tersinkronisasi (${kind}).`}
+  }
+  netAnimRaf=requestAnimationFrame(frame);
+}
+
+function drawMining(canvas,nonce=0,target='00',hashHex=lastHashSample,celebrate=0){
+  if(!canvas)return;
+  const {c,w,h}=sizeCanvas(canvas),th=holo();
+  c.clearRect(0,0,w,h);
+  mineWave+=0.2;
+  c.fillStyle='#9fb8be';c.font='bold 9.5px monospace';c.fillText('LIVE SHA-256 HEX SPECTRUM',16,22);
+  c.fillStyle=celebrate?th.o:th.main;c.font='bold 22px monospace';c.fillText(Number(nonce).toLocaleString('id-ID')+' NONCE',16,52);
+  c.fillStyle=th.o;c.font='bold 10px monospace';c.fillText('TARGET: '+target+'…  |  HASH: '+String(hashHex).slice(0,22)+'…',16,74);
+  const cols=32,gap=3,bw=Math.max(3,(w-32-gap*(cols-1))/cols),baseY=166;
+  for(let i=0;i<cols;i++){
+    const ch=parseInt(String(hashHex)[i]||'0',16)||0;
+    const bh=celebrate?(60+Math.sin(mineWave+i)*12):Math.max(8,(ch/15)*72);
+    const isZero=i<target.length&&String(hashHex)[i]==='0';
+    c.fillStyle=isZero?th.o:(i<countLeadingZeros(String(hashHex))?th.c:`rgba(${th.rgb},${0.35+(ch/15)*0.6})`);
+    c.fillRect(16+i*(bw+gap),baseY-bh,bw,bh);
+  }
+  if(celebrate){
+    c.strokeStyle=th.o;c.lineWidth=2.5;c.strokeRect(8,8,w-16,h-16);
+    c.fillStyle=th.o;c.font='bold 12px monospace';c.fillText('✓ VALID PROOF-OF-WORK FOUND!',16,192);
+  }else{
+    c.fillStyle='#6b8a92';c.font='9px monospace';c.fillText('HEIGHT OF BAR = HEX NIBBLE VALUE (0–F) · ORANGE = TARGET ZERO MATCH',16,192);
+  }
+}
+
+/* ==================== CLOCK & 3-LAYER PARALLAX MATRIX RAIN ==================== */
+function clock(){const el=$('#clock');if(el)el.textContent=new Date().toLocaleTimeString('id-ID',{hour12:false})}
+setInterval(clock,1000);clock();
+
+const mc=$('#matrix'),mctx=mc.getContext('2d',{alpha:false}),fxBtn=$('#fxToggle');
+const GLYPHS='0101101₿◈∑Ξ#/<>{}[]';
+const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fxOn=!RM,fxRaf=null,lastTs=0,mw=0,mh=0,dpr=1,drops=[],px=-999,py=-999;
+
+function initMatrix(){
+  dpr=Math.min(window.devicePixelRatio||1,1.5);
+  mw=window.innerWidth;mh=window.innerHeight;
+  mc.width=Math.floor(mw*dpr);mc.height=Math.floor(mh*dpr);
+  mc.style.width=mw+'px';mc.style.height=mh+'px';
+  mctx.setTransform(dpr,0,0,dpr,0,0);
+  mctx.fillStyle='#020508';mctx.fillRect(0,0,mw,mh);
+  drops=[];
+  [{size:11,step:28,speed:.42,alpha:.22},{size:15,step:26,speed:.72,alpha:.48},{size:19,step:44,speed:1.02,alpha:.80}].forEach((L,li)=>{
+    const cols=Math.ceil(mw/L.step);
+    for(let i=0;i<cols;i++)drops.push({x:i*L.step+li*7,y:Math.random()*mh,size:L.size,speed:L.speed*(.7+Math.random()*.6),alpha:L.alpha,front:li===2});
+  });
+}
+function drawMatrix(ts){
+  if(!fxOn||RM||document.hidden){fxRaf=null;return}
+  if(ts-lastTs>=34){
+    lastTs=ts;const t=holo();
+    mctx.fillStyle='rgba(2,5,8,0.095)';mctx.fillRect(0,0,mw,mh);mctx.textBaseline='top';
+    for(let i=0;i<drops.length;i++){
+      const d=drops[i],ch=GLYPHS[Math.floor(Math.random()*GLYPHS.length)];
+      const dx=d.x-px,dy=d.y-py,near=(dx*dx+dy*dy)<15000;
+      mctx.font=(d.front?'700 ':'500 ')+d.size+'px ui-monospace,monospace';
+      mctx.fillStyle=near?t.o:(d.front&&Math.random()>.62?t.head:'rgba('+t.rgb+','+d.alpha+')');
+      mctx.fillText(ch,d.x,d.y);
+      d.y+=d.size*d.speed*.66;if(d.y>mh+20&&Math.random()>.94)d.y=-d.size*(1+Math.random()*6);
+    }
+  }
+  fxRaf=requestAnimationFrame(drawMatrix);
+}
+function syncFx(){
+  document.body.classList.toggle('fx-off',!fxOn);
+  if(fxBtn){fxBtn.classList.toggle('on',fxOn);fxBtn.setAttribute('aria-pressed',String(fxOn))}
+  if(fxOn&&!RM&&!document.hidden){if(!fxRaf)fxRaf=requestAnimationFrame(drawMatrix)}
+  else if(fxRaf){cancelAnimationFrame(fxRaf);fxRaf=null}
+}
+if(fxBtn)fxBtn.addEventListener('click',()=>{fxOn=!fxOn;if(fxOn)initMatrix();syncFx();toast(fxOn?'MATRIX FX: ON':'MATRIX FX: OFF')});
+window.addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
+window.addEventListener('pointerleave',()=>{px=-999;py=-999},{passive:true});
+let rzT=null;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(fxOn)initMatrix()},160)},{passive:true});
+document.addEventListener('visibilitychange',syncFx);
+initMatrix();syncFx();
+
+/* ==================== BOOT ==================== */
+$$('.nav').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
+window.addEventListener('hashchange',()=>{const h=location.hash.replace(/^#/,'').toLowerCase();if(pages[h]&&h!==page)openPage(h,true)});
+if(!localStorage.getItem(KEY))log('SIM_INITIALIZED',`MasFerdBTC Simulasi initialized${state.wallets.length?' with migrated state':''}`);
+const initHash=location.hash.replace(/^#/,'').toLowerCase();
+if(pages[initHash])page=initHash;
+$$('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+state.version=7;save();render();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
